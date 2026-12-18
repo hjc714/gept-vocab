@@ -6,6 +6,7 @@ import { MapScreen } from './screens/MapScreen';
 import { Parent } from './screens/Parent';
 import { Placement } from './screens/Placement';
 import { Practice } from './screens/Practice';
+import { Search } from './screens/Search';
 import { Session } from './screens/Session';
 import { setSlow } from './speech';
 import { useStore } from './store';
@@ -14,7 +15,7 @@ import type { Entry } from './types';
 type Route =
   | { name: 'home' }
   | { name: 'session'; reviews: Entry[]; news: Entry[] }
-  | { name: 'practice' | 'handwrite' | 'map' | 'parent' | 'placement' };
+  | { name: 'practice' | 'handwrite' | 'map' | 'parent' | 'placement' | 'search' };
 
 export function App() {
   const s = useStore();
@@ -38,6 +39,8 @@ export function App() {
     case 'map': return <MapScreen bank={bank} onExit={home} />;
     case 'parent': return <Parent bank={bank} onExit={home} />;
     case 'placement': return <Placement bank={bank} onExit={home} />;
+    case 'search':
+      return <Search bank={bank} onExit={home} learn={(e, known) => setRoute({ name: 'session', reviews: known ? [e] : [], news: known ? [] : [e] })} />;
     default:
       return <Home bank={bank} go={name => setRoute({ name })} start={(reviews, news) => setRoute({ name: 'session', reviews, news })} />;
   }

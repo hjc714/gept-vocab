@@ -14,7 +14,7 @@ const MODES: { id: Mode; icon: string; label: string }[] = [
   { id: 'enChoice', icon: 'eye', label: '看英選中' },
 ];
 
-export type Go = (to: 'practice' | 'handwrite' | 'map' | 'parent' | 'placement') => void;
+export type Go = (to: 'practice' | 'handwrite' | 'map' | 'parent' | 'placement' | 'search') => void;
 
 export function Home({ bank, go, start }: { bank: Bank; go: Go; start: (reviews: Entry[], news: Entry[]) => void }) {
   const s = useStore();
@@ -88,6 +88,7 @@ export function Home({ bank, go, start }: { bank: Bank; go: Go; start: (reviews:
         <button onClick={() => go('practice')}><Icon name="target" size={34} /><span>自由練習</span></button>
         <button onClick={() => go('handwrite')}><Icon name="pencil" size={34} /><span>手寫練習</span></button>
         <button onClick={() => go('map')}><Icon name="map" size={34} /><span>單字地圖</span></button>
+        <button onClick={() => go('search')}><Icon name="search" size={34} /><span>查單字</span></button>
       </nav>
 
       <footer className="prog">

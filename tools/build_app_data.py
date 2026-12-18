@@ -15,7 +15,7 @@ import glob, json, os, sys
 from datetime import date
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from check_words import ipa_to_kk  # noqa: E402
+from check_words import ipa_to_kk, normalize, official_senses  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -25,12 +25,13 @@ def short_zh(zh):
     return "、".join([p for p in first.split("、") if p][:3])
 
 
-def load_content():
-    files = [os.path.join(ROOT, "data", "sample50.json")] + sorted(glob.glob(os.path.join(ROOT, "data", "words_*.json")))
+def load_content(off):
+    files = [os.path.join(ROOT, "data", "sample50.json")] + sorted(glob.glob(os.path.join(ROOT, "private", "content", "words_*.json")))
     words, seen = [], set()
     for f in files:
         d = json.load(open(f, encoding="utf-8"))
         for w in d["words"]:
+            w = normalize(w, off)
             if w["word"] in seen:
                 print("duplicate content:", w["word"], "in", os.path.basename(f))
                 continue
@@ -43,7 +44,8 @@ def load_content():
 def main():
     themes = json.load(open(os.path.join(ROOT, "data", "themes.json"), encoding="utf-8"))
     theme_order = {k: i for i, k in enumerate(themes)}
-    words = load_content()
+    off = official_senses(os.path.join(ROOT, "data", "gept_elementary_official.json"))
+    words = load_content(off)
     bad_theme = [w["word"] for w in words if w["theme"] not in themes]
     if bad_theme:
         print("unknown theme:", bad_theme)
