@@ -1,0 +1,2045 @@
+{
+ "themes": {
+  "breakfast": "🍳 早餐時間",
+  "school": "🏫 上學日",
+  "rain": "🌧️ 下雨天出門",
+  "doctor": "🏥 去看醫生",
+  "abstract": "✨ 抽象字・多義字示範"
+ },
+ "words": [
+  {
+   "word": "breakfast",
+   "pos": "n.",
+   "zh": "早餐",
+   "ipa": "ˈbrek.fəst",
+   "syll": "break·fast",
+   "emoji": "🍳",
+   "theme": "breakfast",
+   "tier": 1,
+   "forms": {
+    "複數": "breakfasts"
+   },
+   "colloc": [
+    [
+     "have breakfast",
+     "吃早餐"
+    ],
+    [
+     "for breakfast",
+     "早餐吃…"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "I have breakfast at seven every day.",
+     "zh": "我每天七點吃早餐。",
+     "g": "現在簡單式",
+     "pic": "👦🍳⏰"
+    },
+    {
+     "en": "What did you eat for breakfast this morning?",
+     "zh": "你今天早上早餐吃了什麼？",
+     "g": "過去式疑問句",
+     "pic": "🤔🍳☀️"
+    },
+    {
+     "en": "Don't forget to eat breakfast before school.",
+     "zh": "上學前別忘了吃早餐。",
+     "g": "否定祈使句",
+     "pic": "🙅🍳➡️🏫"
+    }
+   ]
+  },
+  {
+   "word": "egg",
+   "pos": "n.",
+   "zh": "蛋",
+   "ipa": "eɡ",
+   "syll": "egg",
+   "emoji": "🥚",
+   "theme": "breakfast",
+   "tier": 1,
+   "forms": {
+    "複數": "eggs"
+   },
+   "colloc": [
+    [
+     "fry an egg",
+     "煎蛋"
+    ]
+   ],
+   "tip": "母音開頭要用 an：an egg",
+   "sentences": [
+    {
+     "en": "There are six eggs in the box.",
+     "zh": "盒子裡有六顆蛋。",
+     "g": "There is / are",
+     "pic": "📦🥚6️⃣"
+    },
+    {
+     "en": "My mom is frying eggs in the kitchen.",
+     "zh": "媽媽正在廚房煎蛋。",
+     "g": "現在進行式",
+     "pic": "👩🍳🥚"
+    },
+    {
+     "en": "How many eggs do we need?",
+     "zh": "我們需要幾顆蛋？",
+     "g": "How many 疑問句",
+     "pic": "🤔🥚❓"
+    }
+   ]
+  },
+  {
+   "word": "milk",
+   "pos": "n.",
+   "zh": "牛奶",
+   "ipa": "mɪlk",
+   "syll": "milk",
+   "emoji": "🥛",
+   "theme": "breakfast",
+   "tier": 1,
+   "forms": {
+    "不可數": "a glass of milk"
+   },
+   "colloc": [
+    [
+     "a glass of milk",
+     "一杯牛奶"
+    ]
+   ],
+   "tip": "不可數名詞，不加 s",
+   "sentences": [
+    {
+     "en": "I drink a glass of milk every morning.",
+     "zh": "我每天早上喝一杯牛奶。",
+     "g": "現在簡單式",
+     "pic": "👦🥛☀️"
+    },
+    {
+     "en": "There isn't any milk in the fridge.",
+     "zh": "冰箱裡沒有牛奶了。",
+     "g": "否定句＋不可數名詞",
+     "pic": "🧊🚫🥛"
+    },
+    {
+     "en": "Would you like some milk?",
+     "zh": "你想喝點牛奶嗎？",
+     "g": "Would you like 禮貌問句",
+     "pic": "🙋🥛❓"
+    }
+   ]
+  },
+  {
+   "word": "hungry",
+   "pos": "adj.",
+   "zh": "餓的",
+   "ipa": "ˈhʌŋ.ɡri",
+   "syll": "hun·gry",
+   "emoji": "🤤",
+   "theme": "breakfast",
+   "tier": 1,
+   "forms": {
+    "比較級": "hungrier",
+    "最高級": "hungriest"
+   },
+   "colloc": [
+    [
+     "feel hungry",
+     "覺得餓"
+    ]
+   ],
+   "confuse": [
+    [
+     "angry",
+     "生氣的"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "I'm so hungry. Let's eat now!",
+     "zh": "我好餓，我們現在就吃吧！",
+     "g": "Let's 祈使句",
+     "pic": "🤤🍽️"
+    },
+    {
+     "en": "The baby was hungry, so she cried.",
+     "zh": "寶寶餓了，所以她哭了。",
+     "g": "過去式＋so",
+     "pic": "👶😭🍼"
+    },
+    {
+     "en": "Are you hungry? I can make you a sandwich.",
+     "zh": "你餓嗎？我可以幫你做個三明治。",
+     "g": "情態助動詞 can",
+     "pic": "🙋🥪"
+    }
+   ]
+  },
+  {
+   "word": "delicious",
+   "pos": "adj.",
+   "zh": "美味的",
+   "ipa": "dɪˈlɪʃ.əs",
+   "syll": "de·li·cious",
+   "emoji": "😋",
+   "theme": "breakfast",
+   "tier": 2,
+   "forms": {
+    "比較級": "more delicious",
+    "最高級": "most delicious"
+   },
+   "colloc": [
+    [
+     "taste delicious",
+     "嚐起來很美味"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "This cake tastes delicious!",
+     "zh": "這個蛋糕好好吃！",
+     "g": "感官動詞＋形容詞",
+     "pic": "🍰😋"
+    },
+    {
+     "en": "This is the most delicious soup I have ever had.",
+     "zh": "這是我喝過最好喝的湯。",
+     "g": "最高級＋現在完成式",
+     "pic": "🥣👑"
+    },
+    {
+     "en": "My grandma's dumplings were delicious.",
+     "zh": "奶奶包的水餃很好吃。",
+     "g": "過去式",
+     "pic": "👵🥟😋"
+    }
+   ]
+  },
+  {
+   "word": "cook",
+   "pos": "v./n.",
+   "zh": "煮；廚師",
+   "ipa": "kʊk",
+   "syll": "cook",
+   "emoji": "🧑‍🍳",
+   "theme": "breakfast",
+   "tier": 1,
+   "forms": {
+    "第三人稱": "cooks",
+    "過去式": "cooked",
+    "進行式": "cooking"
+   },
+   "colloc": [
+    [
+     "cook dinner",
+     "煮晚餐"
+    ]
+   ],
+   "tip": "cook 也可以是「廚師」；cooker 是「爐具」",
+   "sentences": [
+    {
+     "en": "My dad cooks dinner on Sundays.",
+     "zh": "爸爸每個星期天煮晚餐。",
+     "g": "第三人稱單數 +s",
+     "pic": "👨🍲📅"
+    },
+    {
+     "en": "She is a good cook.",
+     "zh": "她是很棒的廚師。",
+     "g": "名詞用法",
+     "pic": "👩‍🍳👍"
+    },
+    {
+     "en": "Can you teach me how to cook?",
+     "zh": "你可以教我怎麼煮飯嗎？",
+     "g": "how to + 原形動詞",
+     "pic": "🙋🧑‍🍳"
+    }
+   ]
+  },
+  {
+   "word": "kitchen",
+   "pos": "n.",
+   "zh": "廚房",
+   "ipa": "ˈkɪtʃ.ən",
+   "syll": "kitch·en",
+   "emoji": "🍳",
+   "theme": "breakfast",
+   "tier": 1,
+   "forms": {
+    "複數": "kitchens"
+   },
+   "colloc": [
+    [
+     "in the kitchen",
+     "在廚房"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Mom is in the kitchen.",
+     "zh": "媽媽在廚房。",
+     "g": "be 動詞＋地點",
+     "pic": "👩🏠🍳"
+    },
+    {
+     "en": "Please help me clean the kitchen.",
+     "zh": "請幫我打掃廚房。",
+     "g": "Please 祈使句",
+     "pic": "🙏🧹"
+    },
+    {
+     "en": "Our kitchen is bigger than yours.",
+     "zh": "我們的廚房比你們的大。",
+     "g": "比較級",
+     "pic": "🍳📏"
+    }
+   ]
+  },
+  {
+   "word": "knife",
+   "pos": "n.",
+   "zh": "刀子",
+   "ipa": "naɪf",
+   "syll": "knife",
+   "emoji": "🔪",
+   "theme": "breakfast",
+   "tier": 1,
+   "forms": {
+    "複數": "knives（不規則）"
+   },
+   "colloc": [
+    [
+     "a knife and fork",
+     "刀叉"
+    ]
+   ],
+   "tip": "k 不發音；複數 f → ves",
+   "sentences": [
+    {
+     "en": "Be careful with the knife!",
+     "zh": "小心刀子！",
+     "g": "祈使句",
+     "pic": "⚠️🔪"
+    },
+    {
+     "en": "We eat steak with a knife and fork.",
+     "zh": "我們用刀叉吃牛排。",
+     "g": "with 表示工具",
+     "pic": "🥩🔪🍴"
+    },
+    {
+     "en": "There are three knives in the drawer.",
+     "zh": "抽屜裡有三把刀。",
+     "g": "不規則複數",
+     "pic": "🔪🔪🔪"
+    }
+   ]
+  },
+  {
+   "word": "eat",
+   "pos": "v.",
+   "zh": "吃",
+   "ipa": "iːt",
+   "syll": "eat",
+   "emoji": "🍽️",
+   "theme": "breakfast",
+   "tier": 1,
+   "forms": {
+    "過去式": "ate",
+    "過去分詞": "eaten",
+    "進行式": "eating"
+   },
+   "colloc": [
+    [
+     "eat out",
+     "外食"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "We ate noodles for lunch yesterday.",
+     "zh": "我們昨天午餐吃麵。",
+     "g": "過去式（不規則）",
+     "pic": "🍜🕛"
+    },
+    {
+     "en": "Have you eaten yet?",
+     "zh": "你吃過了嗎？",
+     "g": "現在完成式",
+     "pic": "🤔🍽️"
+    },
+    {
+     "en": "You should eat more vegetables.",
+     "zh": "你應該多吃蔬菜。",
+     "g": "should 表示建議",
+     "pic": "🥦👍"
+    }
+   ]
+  },
+  {
+   "word": "quick",
+   "pos": "adj.",
+   "zh": "快的",
+   "ipa": "kwɪk",
+   "syll": "quick",
+   "emoji": "⚡",
+   "theme": "breakfast",
+   "tier": 1,
+   "forms": {
+    "比較級": "quicker",
+    "最高級": "quickest"
+   },
+   "derived": [
+    [
+     "quickly",
+     "快速地（副詞）"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Be quick! The bus is coming.",
+     "zh": "快點！公車來了。",
+     "g": "祈使句＋現在進行式",
+     "pic": "⚡🚌"
+    },
+    {
+     "en": "He finished his breakfast quickly.",
+     "zh": "他很快地吃完早餐。",
+     "g": "副詞 -ly",
+     "pic": "👦🍳⚡"
+    },
+    {
+     "en": "Which is quicker, the bus or the MRT?",
+     "zh": "公車和捷運，哪個比較快？",
+     "g": "Which 比較級問句",
+     "pic": "🚌❓🚇"
+    }
+   ]
+  },
+  {
+   "word": "homework",
+   "pos": "n.",
+   "zh": "功課、家庭作業",
+   "ipa": "ˈhoʊm.wɝːk",
+   "syll": "home·work",
+   "emoji": "📝",
+   "theme": "school",
+   "tier": 1,
+   "forms": {
+    "不可數": "不能說 homeworks"
+   },
+   "colloc": [
+    [
+     "do homework",
+     "寫功課"
+    ]
+   ],
+   "tip": "不可數：a lot of homework",
+   "sentences": [
+    {
+     "en": "I do my homework after dinner.",
+     "zh": "我晚餐後寫功課。",
+     "g": "現在簡單式",
+     "pic": "🍲➡️📝"
+    },
+    {
+     "en": "Have you finished your homework?",
+     "zh": "你寫完功課了嗎？",
+     "g": "現在完成式疑問句",
+     "pic": "🤔📝✅"
+    },
+    {
+     "en": "Our teacher gave us a lot of homework.",
+     "zh": "老師給了我們很多功課。",
+     "g": "過去式 give → gave",
+     "pic": "👩‍🏫📚📚"
+    }
+   ]
+  },
+  {
+   "word": "eraser",
+   "pos": "n.",
+   "zh": "橡皮擦",
+   "ipa": "ɪˈreɪ.sɚ",
+   "syll": "e·ras·er",
+   "emoji": "",
+   "theme": "school",
+   "tier": 1,
+   "forms": {
+    "複數": "erasers"
+   },
+   "colloc": [
+    [
+     "an eraser",
+     "一個橡皮擦"
+    ]
+   ],
+   "tip": "沒有適合的 emoji → 請孩子用 Pencil 自己畫",
+   "sentences": [
+    {
+     "en": "Can I borrow your eraser?",
+     "zh": "我可以借你的橡皮擦嗎？",
+     "g": "Can I 請求",
+     "pic": "🙋✏️"
+    },
+    {
+     "en": "My eraser is under the desk.",
+     "zh": "我的橡皮擦在桌子下面。",
+     "g": "地方介系詞",
+     "pic": "🪑⬇️"
+    },
+    {
+     "en": "I lost my eraser yesterday.",
+     "zh": "我昨天把橡皮擦弄丟了。",
+     "g": "過去式 lose → lost",
+     "pic": "😢❓"
+    }
+   ]
+  },
+  {
+   "word": "borrow",
+   "pos": "v.",
+   "zh": "借（進來）",
+   "ipa": "ˈbɑːr.oʊ",
+   "syll": "bor·row",
+   "emoji": "🤲",
+   "theme": "school",
+   "tier": 1,
+   "forms": {
+    "過去式": "borrowed"
+   },
+   "colloc": [
+    [
+     "borrow A from B",
+     "向 B 借 A"
+    ]
+   ],
+   "confuse": [
+    [
+     "lend",
+     "借（出去）"
+    ]
+   ],
+   "tip": "borrow 借進來，lend 借出去",
+   "sentences": [
+    {
+     "en": "I borrowed two books from the library.",
+     "zh": "我從圖書館借了兩本書。",
+     "g": "過去式＋borrow from",
+     "pic": "📚🏛️➡️👦"
+    },
+    {
+     "en": "May I borrow your pen?",
+     "zh": "我可以借你的筆嗎？",
+     "g": "May I 禮貌請求",
+     "pic": "🙋🖊️"
+    },
+    {
+     "en": "You can't borrow more than five books.",
+     "zh": "你不能借超過五本書。",
+     "g": "can't＋more than",
+     "pic": "🚫5️⃣📚"
+    }
+   ]
+  },
+  {
+   "word": "absent",
+   "pos": "adj.",
+   "zh": "缺席的",
+   "ipa": "ˈæb.sənt",
+   "syll": "ab·sent",
+   "emoji": "🪑",
+   "theme": "school",
+   "tier": 2,
+   "colloc": [
+    [
+     "be absent from",
+     "沒去…；缺席…"
+    ]
+   ],
+   "confuse": [
+    [
+     "present",
+     "出席的"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Amy is absent today because she is sick.",
+     "zh": "Amy 今天請假，因為她生病了。",
+     "g": "because 子句",
+     "pic": "🪑🤒"
+    },
+    {
+     "en": "Who is absent today?",
+     "zh": "今天誰沒來？",
+     "g": "Who 疑問句",
+     "pic": "👩‍🏫❓"
+    },
+    {
+     "en": "He was absent from school for three days.",
+     "zh": "他三天沒來上學。",
+     "g": "過去式＋for 一段時間",
+     "pic": "🏫🚫3️⃣"
+    }
+   ]
+  },
+  {
+   "word": "library",
+   "pos": "n.",
+   "zh": "圖書館",
+   "ipa": "ˈlaɪ.brer.i",
+   "syll": "li·brar·y",
+   "emoji": "📚",
+   "theme": "school",
+   "tier": 1,
+   "forms": {
+    "複數": "libraries（y → ies）"
+   },
+   "colloc": [
+    [
+     "go to the library",
+     "去圖書館"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "The library opens at nine.",
+     "zh": "圖書館九點開門。",
+     "g": "現在簡單式（時刻表）",
+     "pic": "📚🕘"
+    },
+    {
+     "en": "Please be quiet in the library.",
+     "zh": "在圖書館請保持安靜。",
+     "g": "Please 祈使句",
+     "pic": "🤫📚"
+    },
+    {
+     "en": "Is there a library near your home?",
+     "zh": "你家附近有圖書館嗎？",
+     "g": "Is there 疑問句",
+     "pic": "🏠📚❓"
+    }
+   ]
+  },
+  {
+   "word": "uniform",
+   "pos": "n.",
+   "zh": "制服",
+   "ipa": "ˈjuː.nə.fɔːrm",
+   "syll": "u·ni·form",
+   "emoji": "👔",
+   "theme": "school",
+   "tier": 2,
+   "forms": {
+    "複數": "uniforms"
+   },
+   "colloc": [
+    [
+     "school uniform",
+     "校服"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "We wear uniforms at school.",
+     "zh": "我們在學校穿制服。",
+     "g": "現在簡單式",
+     "pic": "👔🏫"
+    },
+    {
+     "en": "My uniform is too small for me now.",
+     "zh": "我的制服現在太小了。",
+     "g": "too＋形容詞",
+     "pic": "👔🤏"
+    },
+    {
+     "en": "Students must wear their uniforms on Monday.",
+     "zh": "學生星期一必須穿制服。",
+     "g": "must 表示必須",
+     "pic": "📅1️⃣👔"
+    }
+   ]
+  },
+  {
+   "word": "teach",
+   "pos": "v.",
+   "zh": "教",
+   "ipa": "tiːtʃ",
+   "syll": "teach",
+   "emoji": "👩‍🏫",
+   "theme": "school",
+   "tier": 1,
+   "forms": {
+    "第三人稱": "teaches",
+    "過去式": "taught",
+    "過去分詞": "taught"
+   },
+   "colloc": [
+    [
+     "teach sb. sth.",
+     "教某人某事"
+    ]
+   ],
+   "derived": [
+    [
+     "teacher",
+     "老師"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Ms. Lin teaches English.",
+     "zh": "林老師教英文。",
+     "g": "第三人稱單數 +es",
+     "pic": "👩‍🏫🔤"
+    },
+    {
+     "en": "My grandpa taught me how to swim.",
+     "zh": "爺爺教我游泳。",
+     "g": "過去式 teach → taught",
+     "pic": "👴🏊"
+    },
+    {
+     "en": "Will you teach me this song?",
+     "zh": "你會教我這首歌嗎？",
+     "g": "will 未來式疑問句",
+     "pic": "🙋🎵"
+    }
+   ]
+  },
+  {
+   "word": "forget",
+   "pos": "v.",
+   "zh": "忘記",
+   "ipa": "fɚˈɡet",
+   "syll": "for·get",
+   "emoji": "🤦",
+   "theme": "school",
+   "tier": 1,
+   "forms": {
+    "過去式": "forgot",
+    "過去分詞": "forgotten",
+    "進行式": "forgetting"
+   },
+   "colloc": [
+    [
+     "forget to V",
+     "忘記去做…"
+    ]
+   ],
+   "confuse": [
+    [
+     "remember",
+     "記得"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Don't forget your homework!",
+     "zh": "別忘了你的功課！",
+     "g": "否定祈使句",
+     "pic": "🙅🤦📝"
+    },
+    {
+     "en": "I forgot to bring my lunch today.",
+     "zh": "我今天忘了帶午餐。",
+     "g": "forget to V（過去式）",
+     "pic": "🤦🍱"
+    },
+    {
+     "en": "I will never forget this day.",
+     "zh": "我永遠不會忘記這一天。",
+     "g": "will＋never",
+     "pic": "💖📅"
+    }
+   ]
+  },
+  {
+   "word": "write",
+   "pos": "v.",
+   "zh": "寫",
+   "ipa": "raɪt",
+   "syll": "write",
+   "emoji": "✍️",
+   "theme": "school",
+   "tier": 1,
+   "forms": {
+    "過去式": "wrote",
+    "過去分詞": "written",
+    "進行式": "writing"
+   },
+   "colloc": [
+    [
+     "write to sb.",
+     "寫信給某人"
+    ]
+   ],
+   "derived": [
+    [
+     "writer",
+     "作家"
+    ]
+   ],
+   "tip": "w 不發音",
+   "sentences": [
+    {
+     "en": "Please write your name here.",
+     "zh": "請在這裡寫上你的名字。",
+     "g": "Please 祈使句",
+     "pic": "✍️📄"
+    },
+    {
+     "en": "She wrote a letter to her friend.",
+     "zh": "她寫了一封信給朋友。",
+     "g": "過去式 write → wrote",
+     "pic": "👧✉️👧"
+    },
+    {
+     "en": "Is this story written in English?",
+     "zh": "這個故事是用英文寫的嗎？",
+     "g": "被動語態",
+     "pic": "📖🔤❓"
+    }
+   ]
+  },
+  {
+   "word": "polite",
+   "pos": "adj.",
+   "zh": "有禮貌的",
+   "ipa": "pəˈlaɪt",
+   "syll": "po·lite",
+   "emoji": "🙇",
+   "theme": "school",
+   "tier": 2,
+   "forms": {
+    "比較級": "more polite",
+    "最高級": "most polite"
+   },
+   "derived": [
+    [
+     "politely",
+     "有禮貌地"
+    ]
+   ],
+   "confuse": [
+    [
+     "rude",
+     "無禮的"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "It's polite to say \"thank you.\"",
+     "zh": "說「謝謝」是有禮貌的。",
+     "g": "It is＋形容詞＋to V",
+     "pic": "🙇💬"
+    },
+    {
+     "en": "Be polite to your teachers.",
+     "zh": "對老師要有禮貌。",
+     "g": "祈使句",
+     "pic": "🙇👩‍🏫"
+    },
+    {
+     "en": "Our new classmate is very polite.",
+     "zh": "我們的新同學很有禮貌。",
+     "g": "be 動詞＋形容詞",
+     "pic": "🧒✨"
+    }
+   ]
+  },
+  {
+   "word": "weather",
+   "pos": "n.",
+   "zh": "天氣",
+   "ipa": "ˈweð.ɚ",
+   "syll": "weath·er",
+   "emoji": "🌤️",
+   "theme": "rain",
+   "tier": 1,
+   "forms": {
+    "不可數": "不加 a"
+   },
+   "confuse": [
+    [
+     "whether",
+     "是否（發音相同）"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "How's the weather today?",
+     "zh": "今天天氣如何？",
+     "g": "How 疑問句",
+     "pic": "🌤️❓"
+    },
+    {
+     "en": "The weather was terrible last weekend.",
+     "zh": "上週末天氣很糟。",
+     "g": "過去式",
+     "pic": "⛈️😫"
+    },
+    {
+     "en": "We will go hiking if the weather is nice.",
+     "zh": "如果天氣好，我們就去爬山。",
+     "g": "if 條件句",
+     "pic": "☀️➡️🥾⛰️"
+    }
+   ]
+  },
+  {
+   "word": "rainy",
+   "pos": "adj.",
+   "zh": "下雨的",
+   "ipa": "ˈreɪ.ni",
+   "syll": "rain·y",
+   "emoji": "🌧️",
+   "theme": "rain",
+   "tier": 1,
+   "forms": {
+    "比較級": "rainier",
+    "最高級": "rainiest"
+   },
+   "colloc": [
+    [
+     "rainy day",
+     "雨天"
+    ]
+   ],
+   "derived": [
+    [
+     "rain",
+     "雨；下雨"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "It's rainy today.",
+     "zh": "今天下雨。",
+     "g": "It is 談天氣",
+     "pic": "🌧️📅"
+    },
+    {
+     "en": "I don't like rainy days.",
+     "zh": "我不喜歡下雨天。",
+     "g": "否定句",
+     "pic": "🙅🌧️"
+    },
+    {
+     "en": "Taipei is rainier than Kaohsiung in winter.",
+     "zh": "冬天台北比高雄多雨。",
+     "g": "比較級 y → ier",
+     "pic": "🌧️>☀️"
+    }
+   ]
+  },
+  {
+   "word": "umbrella",
+   "pos": "n.",
+   "zh": "雨傘",
+   "ipa": "ʌmˈbrel.ə",
+   "syll": "um·brel·la",
+   "emoji": "☂️",
+   "theme": "rain",
+   "tier": 1,
+   "forms": {
+    "複數": "umbrellas"
+   },
+   "colloc": [
+    [
+     "take an umbrella",
+     "帶傘"
+    ]
+   ],
+   "tip": "母音開頭：an umbrella",
+   "sentences": [
+    {
+     "en": "Take an umbrella with you.",
+     "zh": "帶把傘出門。",
+     "g": "祈使句",
+     "pic": "☂️👋"
+    },
+    {
+     "en": "Whose umbrella is this?",
+     "zh": "這是誰的傘？",
+     "g": "Whose 疑問句",
+     "pic": "☂️❓"
+    },
+    {
+     "en": "I left my umbrella on the bus.",
+     "zh": "我把傘忘在公車上了。",
+     "g": "過去式 leave → left",
+     "pic": "☂️🚌😱"
+    }
+   ]
+  },
+  {
+   "word": "bus",
+   "pos": "n.",
+   "zh": "公車",
+   "ipa": "bʌs",
+   "syll": "bus",
+   "emoji": "🚌",
+   "theme": "rain",
+   "tier": 1,
+   "forms": {
+    "複數": "buses"
+   },
+   "colloc": [
+    [
+     "take the bus",
+     "搭公車"
+    ],
+    [
+     "by bus",
+     "搭公車（方式）"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "I go to school by bus.",
+     "zh": "我搭公車上學。",
+     "g": "by＋交通工具",
+     "pic": "🚌🏫"
+    },
+    {
+     "en": "The bus is late again.",
+     "zh": "公車又遲到了。",
+     "g": "現在簡單式",
+     "pic": "🚌⏰😤"
+    },
+    {
+     "en": "We are waiting for the bus.",
+     "zh": "我們正在等公車。",
+     "g": "現在進行式",
+     "pic": "🧍🧍🚏"
+    }
+   ]
+  },
+  {
+   "word": "station",
+   "pos": "n.",
+   "zh": "車站",
+   "ipa": "ˈsteɪ.ʃən",
+   "syll": "sta·tion",
+   "emoji": "🚉",
+   "theme": "rain",
+   "tier": 1,
+   "forms": {
+    "複數": "stations"
+   },
+   "colloc": [
+    [
+     "train station",
+     "火車站"
+    ],
+    [
+     "MRT station",
+     "捷運站"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Where is the train station?",
+     "zh": "火車站在哪裡？",
+     "g": "Where 疑問句",
+     "pic": "🚉❓"
+    },
+    {
+     "en": "Let's meet at the MRT station at ten.",
+     "zh": "我們十點在捷運站見。",
+     "g": "Let's 祈使句",
+     "pic": "🚇🕙🤝"
+    },
+    {
+     "en": "The station was full of people.",
+     "zh": "車站擠滿了人。",
+     "g": "過去式＋be full of",
+     "pic": "🚉👥👥"
+    }
+   ]
+  },
+  {
+   "word": "ticket",
+   "pos": "n.",
+   "zh": "票",
+   "ipa": "ˈtɪk.ɪt",
+   "syll": "tick·et",
+   "emoji": "🎫",
+   "theme": "rain",
+   "tier": 1,
+   "forms": {
+    "複數": "tickets"
+   },
+   "colloc": [
+    [
+     "buy a ticket",
+     "買票"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "How much is a ticket?",
+     "zh": "一張票多少錢？",
+     "g": "How much 疑問句",
+     "pic": "🎫💰❓"
+    },
+    {
+     "en": "I bought two movie tickets.",
+     "zh": "我買了兩張電影票。",
+     "g": "過去式 buy → bought",
+     "pic": "🎫🎫🎬"
+    },
+    {
+     "en": "You need a ticket to get on the train.",
+     "zh": "你要有票才能上火車。",
+     "g": "不定詞表示目的",
+     "pic": "🎫➡️🚆"
+    }
+   ]
+  },
+  {
+   "word": "subway",
+   "pos": "n.",
+   "zh": "地下鐵",
+   "ipa": "ˈsʌb.weɪ",
+   "syll": "sub·way",
+   "emoji": "🚇",
+   "theme": "rain",
+   "tier": 2,
+   "forms": {
+    "複數": "subways"
+   },
+   "colloc": [
+    [
+     "take the subway",
+     "搭地鐵"
+    ]
+   ],
+   "tip": "台灣的捷運常說 MRT",
+   "sentences": [
+    {
+     "en": "The subway is faster than the bus.",
+     "zh": "地鐵比公車快。",
+     "g": "比較級",
+     "pic": "🚇>🚌"
+    },
+    {
+     "en": "We took the subway to the zoo.",
+     "zh": "我們搭地鐵去動物園。",
+     "g": "過去式 take → took",
+     "pic": "🚇➡️🦁"
+    },
+    {
+     "en": "You can't eat or drink on the subway.",
+     "zh": "在地鐵上不能吃喝。",
+     "g": "can't 表示禁止",
+     "pic": "🚫🍔🥤"
+    }
+   ]
+  },
+  {
+   "word": "catch",
+   "pos": "v.",
+   "zh": "接住；趕上；染上",
+   "ipa": "kætʃ",
+   "syll": "catch",
+   "emoji": "⚾",
+   "theme": "rain",
+   "tier": 1,
+   "forms": {
+    "第三人稱": "catches",
+    "過去式": "caught",
+    "過去分詞": "caught"
+   },
+   "colloc": [
+    [
+     "catch a cold",
+     "感冒"
+    ],
+    [
+     "catch the bus",
+     "趕上公車"
+    ]
+   ],
+   "tip": "一個字三個意思，三句例句各示範一個",
+   "sentences": [
+    {
+     "en": "Catch the ball!",
+     "zh": "接住球！",
+     "g": "祈使句（接住）",
+     "pic": "⚾🧤"
+    },
+    {
+     "en": "We ran fast and caught the last bus.",
+     "zh": "我們跑很快，趕上了末班公車。",
+     "g": "過去式 catch → caught（趕上）",
+     "pic": "🏃💨🚌"
+    },
+    {
+     "en": "Don't play in the rain, or you'll catch a cold.",
+     "zh": "別在雨中玩，不然你會感冒。",
+     "g": "祈使句, or…（染上）",
+     "pic": "🌧️➡️🤧"
+    }
+   ]
+  },
+  {
+   "word": "until",
+   "pos": "conj./prep.",
+   "zh": "直到",
+   "ipa": "ənˈtɪl",
+   "syll": "un·til",
+   "emoji": "⏳",
+   "theme": "rain",
+   "tier": 2,
+   "colloc": [
+    [
+     "not … until",
+     "直到…才"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Wait here until the rain stops.",
+     "zh": "在這裡等到雨停。",
+     "g": "until 子句（現在式表未來）",
+     "pic": "⏳🌧️➡️🌤️"
+    },
+    {
+     "en": "The store is open until ten p.m.",
+     "zh": "商店營業到晚上十點。",
+     "g": "until＋時間",
+     "pic": "🏪🕙"
+    },
+    {
+     "en": "I didn't go to bed until midnight.",
+     "zh": "我直到半夜才睡。",
+     "g": "not … until",
+     "pic": "🛏️🕛"
+    }
+   ]
+  },
+  {
+   "word": "go",
+   "pos": "v.",
+   "zh": "去",
+   "ipa": "ɡoʊ",
+   "syll": "go",
+   "emoji": "🚶",
+   "theme": "rain",
+   "tier": 1,
+   "forms": {
+    "第三人稱": "goes",
+    "過去式": "went",
+    "過去分詞": "gone"
+   },
+   "colloc": [
+    [
+     "go home",
+     "回家（不加 to）"
+    ],
+    [
+     "go shopping",
+     "去購物"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "I go home at five.",
+     "zh": "我五點回家。",
+     "g": "go home 不加 to",
+     "pic": "🚶🏠🕔"
+    },
+    {
+     "en": "We went to the beach last weekend.",
+     "zh": "我們上週末去了海邊。",
+     "g": "過去式 go → went",
+     "pic": "🏖️📅"
+    },
+    {
+     "en": "We are going to go swimming tomorrow.",
+     "zh": "我們明天要去游泳。",
+     "g": "be going to 未來式",
+     "pic": "🏊📅➡️"
+    }
+   ]
+  },
+  {
+   "word": "hospital",
+   "pos": "n.",
+   "zh": "醫院",
+   "ipa": "ˈhɑː.spɪ.təl",
+   "syll": "hos·pi·tal",
+   "emoji": "🏥",
+   "theme": "doctor",
+   "tier": 1,
+   "forms": {
+    "複數": "hospitals"
+   },
+   "colloc": [
+    [
+     "in the hospital",
+     "住院"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "My grandpa is in the hospital.",
+     "zh": "爺爺在住院。",
+     "g": "be 動詞＋地點",
+     "pic": "👴🏥"
+    },
+    {
+     "en": "The hospital is next to the park.",
+     "zh": "醫院在公園旁邊。",
+     "g": "next to",
+     "pic": "🏥↔️🌳"
+    },
+    {
+     "en": "We visited Aunt May in the hospital yesterday.",
+     "zh": "我們昨天去醫院探望 May 阿姨。",
+     "g": "過去式（規則 -ed）",
+     "pic": "👨‍👩‍👧🏥💐"
+    }
+   ]
+  },
+  {
+   "word": "fever",
+   "pos": "n.",
+   "zh": "發燒",
+   "ipa": "ˈfiː.vɚ",
+   "syll": "fe·ver",
+   "emoji": "🤒",
+   "theme": "doctor",
+   "tier": 2,
+   "colloc": [
+    [
+     "have a fever",
+     "發燒"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "I have a fever and a headache.",
+     "zh": "我發燒又頭痛。",
+     "g": "have a＋症狀",
+     "pic": "🤒🤕"
+    },
+    {
+     "en": "Does your son have a fever?",
+     "zh": "你兒子有發燒嗎？",
+     "g": "Does 疑問句",
+     "pic": "👦🤒❓"
+    },
+    {
+     "en": "Her fever went down after she took the medicine.",
+     "zh": "她吃藥後就退燒了。",
+     "g": "after 子句",
+     "pic": "💊➡️😊"
+    }
+   ]
+  },
+  {
+   "word": "medicine",
+   "pos": "n.",
+   "zh": "藥",
+   "ipa": "ˈmed.ɪ.sən",
+   "syll": "med·i·cine",
+   "emoji": "💊",
+   "theme": "doctor",
+   "tier": 2,
+   "colloc": [
+    [
+     "take medicine",
+     "吃藥（用 take，不用 eat）"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Take this medicine three times a day.",
+     "zh": "這個藥一天吃三次。",
+     "g": "祈使句＋頻率",
+     "pic": "💊3️⃣📅"
+    },
+    {
+     "en": "I don't like the taste of this medicine.",
+     "zh": "我不喜歡這個藥的味道。",
+     "g": "否定句",
+     "pic": "💊😖"
+    },
+    {
+     "en": "Have you taken your medicine yet?",
+     "zh": "你吃藥了沒？",
+     "g": "現在完成式",
+     "pic": "💊🤔"
+    }
+   ]
+  },
+  {
+   "word": "doctor",
+   "pos": "n.",
+   "zh": "醫生",
+   "ipa": "ˈdɑːk.tɚ",
+   "syll": "doc·tor",
+   "emoji": "🧑‍⚕️",
+   "theme": "doctor",
+   "tier": 1,
+   "forms": {
+    "複數": "doctors"
+   },
+   "colloc": [
+    [
+     "see a doctor",
+     "看醫生"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "You should see a doctor.",
+     "zh": "你應該去看醫生。",
+     "g": "should 表示建議",
+     "pic": "👉🧑‍⚕️"
+    },
+    {
+     "en": "My aunt is a doctor.",
+     "zh": "我阿姨是醫生。",
+     "g": "a＋職業",
+     "pic": "👩‍⚕️"
+    },
+    {
+     "en": "What did the doctor say?",
+     "zh": "醫生怎麼說？",
+     "g": "過去式疑問句",
+     "pic": "🧑‍⚕️💬❓"
+    }
+   ]
+  },
+  {
+   "word": "dentist",
+   "pos": "n.",
+   "zh": "牙醫",
+   "ipa": "ˈden.tɪst",
+   "syll": "den·tist",
+   "emoji": "🪥",
+   "theme": "doctor",
+   "tier": 2,
+   "forms": {
+    "複數": "dentists"
+   },
+   "colloc": [
+    [
+     "go to the dentist",
+     "去看牙醫"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "I go to the dentist twice a year.",
+     "zh": "我一年看兩次牙醫。",
+     "g": "頻率 twice a year",
+     "pic": "🦷2️⃣📅"
+    },
+    {
+     "en": "Are you afraid of the dentist?",
+     "zh": "你怕看牙醫嗎？",
+     "g": "Are 疑問句",
+     "pic": "😨🪥"
+    },
+    {
+     "en": "The dentist told me to brush my teeth after meals.",
+     "zh": "牙醫叫我飯後要刷牙。",
+     "g": "tell sb. to V",
+     "pic": "🧑‍⚕️💬🪥"
+    }
+   ]
+  },
+  {
+   "word": "tooth",
+   "pos": "n.",
+   "zh": "牙齒",
+   "ipa": "tuːθ",
+   "syll": "tooth",
+   "emoji": "🦷",
+   "theme": "doctor",
+   "tier": 1,
+   "forms": {
+    "複數": "teeth（不規則）"
+   },
+   "colloc": [
+    [
+     "brush your teeth",
+     "刷牙"
+    ]
+   ],
+   "tip": "oo → ee：tooth → teeth、foot → feet",
+   "sentences": [
+    {
+     "en": "Brush your teeth before bed.",
+     "zh": "睡前要刷牙。",
+     "g": "祈使句＋不規則複數",
+     "pic": "🪥🛏️"
+    },
+    {
+     "en": "My little brother lost a tooth today.",
+     "zh": "我弟弟今天掉了一顆牙。",
+     "g": "過去式 lose → lost",
+     "pic": "👦🦷✨"
+    },
+    {
+     "en": "How many teeth do you have?",
+     "zh": "你有幾顆牙？",
+     "g": "How many 疑問句",
+     "pic": "🦷🔢❓"
+    }
+   ]
+  },
+  {
+   "word": "afraid",
+   "pos": "adj.",
+   "zh": "害怕的",
+   "ipa": "əˈfreɪd",
+   "syll": "a·fraid",
+   "emoji": "😨",
+   "theme": "doctor",
+   "tier": 1,
+   "colloc": [
+    [
+     "be afraid of",
+     "害怕…"
+    ],
+    [
+     "I'm afraid …",
+     "恐怕…"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "My sister is afraid of dogs.",
+     "zh": "我妹妹怕狗。",
+     "g": "be afraid of",
+     "pic": "👧😨🐕"
+    },
+    {
+     "en": "Don't be afraid. I'm here.",
+     "zh": "別怕，我在這裡。",
+     "g": "否定祈使句",
+     "pic": "🤗"
+    },
+    {
+     "en": "I'm afraid I can't come to your party.",
+     "zh": "恐怕我不能去你的派對。",
+     "g": "I'm afraid＋子句",
+     "pic": "😔🎉"
+    }
+   ]
+  },
+  {
+   "word": "should",
+   "pos": "aux.",
+   "zh": "應該",
+   "ipa": "ʃʊd",
+   "syll": "should",
+   "emoji": "☝️",
+   "theme": "doctor",
+   "tier": 1,
+   "forms": {
+    "否定": "shouldn't"
+   },
+   "tip": "should 後面接原形動詞；l 不發音",
+   "sentences": [
+    {
+     "en": "You should drink more water.",
+     "zh": "你應該多喝水。",
+     "g": "should＋原形動詞",
+     "pic": "☝️💧"
+    },
+    {
+     "en": "We shouldn't run in the classroom.",
+     "zh": "我們不應該在教室裡跑。",
+     "g": "shouldn't 否定",
+     "pic": "🚫🏃🏫"
+    },
+    {
+     "en": "Should I call the doctor?",
+     "zh": "我該打電話給醫生嗎？",
+     "g": "Should 疑問句",
+     "pic": "📞🧑‍⚕️❓"
+    }
+   ]
+  },
+  {
+   "word": "advice",
+   "pos": "n.",
+   "zh": "建議",
+   "ipa": "ədˈvaɪs",
+   "syll": "ad·vice",
+   "emoji": "💬",
+   "theme": "doctor",
+   "tier": 2,
+   "forms": {
+    "不可數": "some advice / a piece of advice"
+   },
+   "confuse": [
+    [
+     "advise",
+     "建議（動詞，尾音是 z）"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Can you give me some advice?",
+     "zh": "你可以給我一些建議嗎？",
+     "g": "Can you 請求",
+     "pic": "🙋💬"
+    },
+    {
+     "en": "My teacher's advice was very helpful.",
+     "zh": "老師的建議很有幫助。",
+     "g": "所有格 's",
+     "pic": "👩‍🏫💬👍"
+    },
+    {
+     "en": "I followed the doctor's advice and got better.",
+     "zh": "我聽了醫生的建議，就好多了。",
+     "g": "過去式＋and",
+     "pic": "🧑‍⚕️💬➡️😊"
+    }
+   ]
+  },
+  {
+   "word": "because",
+   "pos": "conj.",
+   "zh": "因為",
+   "ipa": "bɪˈkɔːz",
+   "syll": "be·cause",
+   "emoji": "",
+   "theme": "doctor",
+   "tier": 1,
+   "colloc": [
+    [
+     "because of＋名詞",
+     "因為…"
+    ]
+   ],
+   "tip": "because 和 so 不能同時用在一句",
+   "sentences": [
+    {
+     "en": "I stayed home because I was sick.",
+     "zh": "我待在家，因為我生病了。",
+     "g": "because 子句",
+     "pic": "🏠🤒"
+    },
+    {
+     "en": "Why are you late? Because I missed the bus.",
+     "zh": "你為什麼遲到？因為我沒趕上公車。",
+     "g": "Why / Because 問答",
+     "pic": "⏰❓🚌💨"
+    },
+    {
+     "en": "The game was canceled because of the rain.",
+     "zh": "比賽因為下雨取消了。",
+     "g": "because of＋名詞",
+     "pic": "⚽❌🌧️"
+    }
+   ]
+  },
+  {
+   "word": "ability",
+   "pos": "n.",
+   "zh": "能力",
+   "ipa": "əˈbɪl.ə.ti",
+   "syll": "a·bil·i·ty",
+   "emoji": "",
+   "theme": "abstract",
+   "tier": 2,
+   "forms": {
+    "複數": "abilities"
+   },
+   "derived": [
+    [
+     "able",
+     "能夠的"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Every child has different abilities.",
+     "zh": "每個孩子都有不同的能力。",
+     "g": "every＋單數名詞",
+     "pic": "🧒👧🧑✨"
+    },
+    {
+     "en": "She has the ability to speak three languages.",
+     "zh": "她有說三種語言的能力。",
+     "g": "the ability to V",
+     "pic": "👩🗣️3️⃣"
+    },
+    {
+     "en": "Reading can improve your ability to think.",
+     "zh": "閱讀能提升你的思考能力。",
+     "g": "動名詞當主詞",
+     "pic": "📖➡️🧠"
+    }
+   ]
+  },
+  {
+   "word": "achieve",
+   "pos": "v.",
+   "zh": "達成、實現",
+   "ipa": "əˈtʃiːv",
+   "syll": "a·chieve",
+   "emoji": "🏆",
+   "theme": "abstract",
+   "tier": 3,
+   "forms": {
+    "過去式": "achieved"
+   },
+   "sentences": [
+    {
+     "en": "You can achieve your dream if you work hard.",
+     "zh": "只要努力，你就能實現夢想。",
+     "g": "if 條件句",
+     "pic": "💪➡️🌟"
+    },
+    {
+     "en": "He achieved his goal last year.",
+     "zh": "他去年達成了目標。",
+     "g": "過去式（規則 -ed）",
+     "pic": "🎯✅"
+    },
+    {
+     "en": "What do you want to achieve this year?",
+     "zh": "你今年想達成什麼？",
+     "g": "want to V",
+     "pic": "🤔🏆📅"
+    }
+   ]
+  },
+  {
+   "word": "decide",
+   "pos": "v.",
+   "zh": "決定",
+   "ipa": "dɪˈsaɪd",
+   "syll": "de·cide",
+   "emoji": "🤔",
+   "theme": "abstract",
+   "tier": 2,
+   "forms": {
+    "過去式": "decided"
+   },
+   "colloc": [
+    [
+     "decide to V",
+     "決定去做…"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "I can't decide what to eat.",
+     "zh": "我無法決定要吃什麼。",
+     "g": "what to V",
+     "pic": "🤔🍔🍜"
+    },
+    {
+     "en": "We decided to take a taxi.",
+     "zh": "我們決定搭計程車。",
+     "g": "decide to V",
+     "pic": "👍🚕"
+    },
+    {
+     "en": "Have you decided yet?",
+     "zh": "你決定好了嗎？",
+     "g": "現在完成式",
+     "pic": "🤔✅❓"
+    }
+   ]
+  },
+  {
+   "word": "although",
+   "pos": "conj.",
+   "zh": "雖然",
+   "ipa": "ɔːlˈðoʊ",
+   "syll": "al·though",
+   "emoji": "",
+   "theme": "abstract",
+   "tier": 2,
+   "confuse": [
+    [
+     "though",
+     "雖然"
+    ],
+    [
+     "through",
+     "穿過"
+    ]
+   ],
+   "tip": "although 和 but 不能同時用在一句",
+   "sentences": [
+    {
+     "en": "Although it was raining, we went out.",
+     "zh": "雖然在下雨，我們還是出門了。",
+     "g": "過去進行式＋although",
+     "pic": "🌧️🚶🚶"
+    },
+    {
+     "en": "Although he is young, he is very brave.",
+     "zh": "雖然他年紀小，卻很勇敢。",
+     "g": "although 放句首",
+     "pic": "👦🦁"
+    },
+    {
+     "en": "I like this shirt, although it's a little expensive.",
+     "zh": "我喜歡這件襯衫，雖然有點貴。",
+     "g": "although 放句中",
+     "pic": "👕💰"
+    }
+   ]
+  },
+  {
+   "word": "during",
+   "pos": "prep.",
+   "zh": "在…期間",
+   "ipa": "ˈdʊr.ɪŋ",
+   "syll": "dur·ing",
+   "emoji": "",
+   "theme": "abstract",
+   "tier": 2,
+   "confuse": [
+    [
+     "while",
+     "當…時（後面接句子）"
+    ]
+   ],
+   "tip": "during＋名詞；while＋句子",
+   "sentences": [
+    {
+     "en": "Don't talk during the test.",
+     "zh": "考試時不要說話。",
+     "g": "否定祈使句",
+     "pic": "🤐📝"
+    },
+    {
+     "en": "We visited Japan during the summer vacation.",
+     "zh": "我們暑假期間去了日本。",
+     "g": "during＋名詞",
+     "pic": "☀️✈️🗾"
+    },
+    {
+     "en": "It rained a lot during the night.",
+     "zh": "夜裡下了很多雨。",
+     "g": "過去式",
+     "pic": "🌙🌧️"
+    }
+   ]
+  },
+  {
+   "word": "quite",
+   "pos": "adv.",
+   "zh": "相當",
+   "ipa": "kwaɪt",
+   "syll": "quite",
+   "emoji": "",
+   "theme": "abstract",
+   "tier": 2,
+   "confuse": [
+    [
+     "quiet",
+     "安靜的"
+    ]
+   ],
+   "tip": "quite（相當）是 -ite 結尾；quiet（安靜）是 -iet 結尾",
+   "sentences": [
+    {
+     "en": "This test is quite easy.",
+     "zh": "這次考試相當簡單。",
+     "g": "quite＋形容詞",
+     "pic": "📝😎"
+    },
+    {
+     "en": "It's quite cold today, isn't it?",
+     "zh": "今天滿冷的，對吧？",
+     "g": "附加問句",
+     "pic": "🥶❓"
+    },
+    {
+     "en": "I'm not quite sure.",
+     "zh": "我不太確定。",
+     "g": "not quite",
+     "pic": "🤷"
+    }
+   ]
+  },
+  {
+   "word": "act",
+   "pos": "v./n.",
+   "zh": "表演；行動；行為",
+   "ipa": "ækt",
+   "syll": "act",
+   "emoji": "🎭",
+   "theme": "abstract",
+   "tier": 2,
+   "forms": {
+    "過去式": "acted"
+   },
+   "derived": [
+    [
+     "action",
+     "行動"
+    ],
+    [
+     "actor",
+     "演員"
+    ],
+    [
+     "active",
+     "活躍的"
+    ]
+   ],
+   "tip": "多義字：三句例句分別示範三個意思",
+   "sentences": [
+    {
+     "en": "She acts in the school play.",
+     "zh": "她在學校話劇裡演出。",
+     "g": "現在簡單式（表演）",
+     "pic": "👧🎭🏫"
+    },
+    {
+     "en": "We must act quickly.",
+     "zh": "我們必須立刻行動。",
+     "g": "must＋原形動詞（行動）",
+     "pic": "⚡🏃"
+    },
+    {
+     "en": "Helping others is a kind act.",
+     "zh": "幫助別人是善良的行為。",
+     "g": "動名詞當主詞（行為）",
+     "pic": "🤝💖"
+    }
+   ]
+  },
+  {
+   "word": "address",
+   "pos": "n.",
+   "zh": "地址；演講",
+   "ipa": "ˈæd.res",
+   "syll": "ad·dress",
+   "emoji": "📮",
+   "theme": "abstract",
+   "tier": 2,
+   "forms": {
+    "複數": "addresses"
+   },
+   "colloc": [
+    [
+     "email address",
+     "電子郵件地址"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "What's your address?",
+     "zh": "你的地址是什麼？",
+     "g": "What 疑問句",
+     "pic": "🏠📮❓"
+    },
+    {
+     "en": "Please write your email address here.",
+     "zh": "請在這裡寫下你的電子郵件地址。",
+     "g": "Please 祈使句",
+     "pic": "✍️📧"
+    },
+    {
+     "en": "The principal gave an address to all the students.",
+     "zh": "校長向全體學生發表了演說。",
+     "g": "過去式（演講的意思）",
+     "pic": "🎤👨‍💼🧑‍🎓"
+    }
+   ]
+  },
+  {
+   "word": "Dragon Boat Festival",
+   "pos": "n.",
+   "zh": "端午節",
+   "ipa": "ˈdræɡ.ən ˈboʊt ˈfes.tə.vəl",
+   "syll": "Drag·on Boat Fes·ti·val",
+   "emoji": "🐉🛶",
+   "theme": "abstract",
+   "tier": 2,
+   "colloc": [
+    [
+     "rice dumplings",
+     "粽子"
+    ],
+    [
+     "dragon boat race",
+     "龍舟賽"
+    ]
+   ],
+   "tip": "節日名稱每個字首都要大寫",
+   "sentences": [
+    {
+     "en": "We eat rice dumplings during the Dragon Boat Festival.",
+     "zh": "端午節我們吃粽子。",
+     "g": "現在簡單式（習俗）",
+     "pic": "🐉🍙"
+    },
+    {
+     "en": "The Dragon Boat Festival is in May or June.",
+     "zh": "端午節在五月或六月。",
+     "g": "in＋月份",
+     "pic": "📅5️⃣6️⃣"
+    },
+    {
+     "en": "Did you watch the dragon boat races?",
+     "zh": "你有看龍舟賽嗎？",
+     "g": "Did 過去式疑問句",
+     "pic": "🛶🛶🏁"
+    }
+   ]
+  },
+  {
+   "word": "air conditioner",
+   "pos": "n.",
+   "zh": "冷氣機",
+   "ipa": "ˈer kənˌdɪʃ.ən.ɚ",
+   "syll": "air con·di·tion·er",
+   "emoji": "❄️",
+   "theme": "abstract",
+   "tier": 2,
+   "forms": {
+    "複數": "air conditioners"
+   },
+   "colloc": [
+    [
+     "turn on / off the air conditioner",
+     "開 / 關冷氣"
+    ]
+   ],
+   "sentences": [
+    {
+     "en": "Please turn on the air conditioner. It's so hot!",
+     "zh": "請開冷氣，好熱！",
+     "g": "turn on 片語動詞",
+     "pic": "🥵➡️❄️"
+    },
+    {
+     "en": "Don't forget to turn off the air conditioner.",
+     "zh": "別忘了關冷氣。",
+     "g": "forget to V",
+     "pic": "❄️🔌"
+    },
+    {
+     "en": "The air conditioner in our classroom is broken.",
+     "zh": "我們教室的冷氣壞了。",
+     "g": "過去分詞當形容詞",
+     "pic": "❄️💥🏫"
+    }
+   ]
+  }
+ ]
+}

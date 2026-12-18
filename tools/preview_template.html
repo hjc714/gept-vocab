@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英檢單字 50 字樣本</title>
+<meta name="claude:search" content="英檢初級單字卡的 50 字樣本，給家長檢查內容品質用。每張單字卡有圖示、中文、KK 或 IPA 音標、音節、發音按鈕、變化形、搭配詞、易混淆字和三個文法不同的例句。可依情境篩選、切換音標、標記有問題的字並複製回饋。外觀像藍色封面上的一疊單字卡。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Noto+Sans+TC:wght@400;700&family=Charis+SIL&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+ --bg:light-dark(#2350d8,#0e1c4a);--card:light-dark(#ffffff,#18233f);--ink:light-dark(#1b1f2a,#eef1f8);
+ --soft:light-dark(#5b6478,#a7b0c6);--rule:light-dark(#dfe7f7,#26345a);--margin:light-dark(#e5484d,#ff6b70);
+ --mark:light-dark(#fff07a,#6b5f00);--chip:light-dark(#eef3ff,#22305a);--chipink:light-dark(#2350d8,#a9bfff);
+ --warn:light-dark(#fff1e6,#3a2416);--warnink:light-dark(#9a3b00,#ffb27a);--on:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip;padding-bottom:84px}
+.band{padding:clamp(24px,4vw,48px) max(4vw,16px) 8px;color:var(--on);max-width:1240px;margin:0 auto}
+h1{font:800 clamp(32px,5vw,48px)/1.05 Nunito,"Noto Sans TC",sans-serif;margin:0 0 10px}
+.lead{margin:0 0 18px;max-width:60ch;opacity:.92}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin:0 0 20px}
+.stats b{display:block;font:800 34px/1 Nunito,sans-serif}
+.stats span{font-size:14px;opacity:.85}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:8px}
+.bar button{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid rgba(255,255,255,.55);background:transparent;color:var(--on);cursor:pointer}
+.bar button[aria-pressed=true]{background:var(--on);color:#2350d8;border-color:var(--on);font-weight:700}
+.bar .sep{width:1px;height:28px;background:rgba(255,255,255,.35);margin:0 4px}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+.grid{max-width:1240px;margin:0 auto;padding:16px max(4vw,16px) 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:18px;align-items:start}
+.card{background:var(--card);border-radius:14px;padding:18px 18px 14px 30px;position:relative;
+ background-image:linear-gradient(90deg,transparent 18px,var(--margin) 18px,var(--margin) 20px,transparent 20px);box-shadow:0 2px 0 rgba(0,0,0,.12)}
+.card.flag{outline:3px solid var(--margin)}
+.top{display:flex;gap:14px;align-items:center}
+.pic{flex:none;width:72px;height:72px;border-radius:12px;background:var(--chip);display:grid;place-items:center;font-size:40px;line-height:1}
+.pic.draw{border:2px dashed var(--soft);background:transparent;font-size:13px;color:var(--soft);text-align:center;padding:4px}
+.word{font:800 clamp(26px,3.4vw,32px)/1.1 Nunito,sans-serif;margin:0;overflow-wrap:anywhere}
+.ph{font-family:"Charis SIL","Noto Sans","Lucida Sans Unicode",serif;font-size:18px;color:var(--soft)}
+.syl{font:600 15px Nunito,sans-serif;color:var(--chipink);letter-spacing:.02em}
+.say{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:#2350d8;color:#fff;display:grid;place-items:center;cursor:pointer;margin-left:auto}
+.say svg{width:22px;height:22px}
+.say.sm{width:36px;height:36px;background:var(--chip);color:var(--chipink)}
+.say.sm svg{width:18px;height:18px}
+.zh{margin:10px 0 6px;font-size:17px}
+.zh i{font-style:normal;font-family:Nunito,sans-serif;font-weight:800;color:var(--soft);margin-right:6px}
+.tier{float:right;color:var(--soft);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chip{background:var(--chip);color:var(--chipink);border-radius:8px;padding:2px 8px;font-size:14px}
+.chip b{font-family:Nunito,sans-serif}
+.warn{background:var(--warn);color:var(--warnink);border-radius:8px;padding:6px 10px;font-size:14px;margin:6px 0}
+.sents{list-style:none;padding:0;margin:12px 0 0;border-top:2px solid var(--rule)}
+.sents li{padding:10px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px}
+.strip{font-size:22px;letter-spacing:2px;grid-column:1/-1;line-height:1.2}
+.en{font:600 17px/1.4 Nunito,"Noto Sans TC",sans-serif}
+.en mark{background:var(--mark);color:inherit;border-radius:3px;padding:0 2px}
+.sz{color:var(--soft);font-size:15px;grid-column:1/-1}
+.g{grid-column:1/-1;justify-self:start;font-size:13px;border:1.5px solid var(--chipink);color:var(--chipink);border-radius:6px;padding:0 6px}
+.fb{display:flex;gap:8px;align-items:flex-start;margin-top:10px;flex-wrap:wrap}
+.fb button{font:inherit;font-size:14px;min-height:40px;padding:0 12px;border-radius:20px;border:1.5px solid var(--soft);background:transparent;color:var(--soft);cursor:pointer}
+.flag .fb button{border-color:var(--margin);color:var(--margin);font-weight:700}
+.fb textarea{flex:1 1 100%;font:inherit;font-size:16px;min-height:60px;border-radius:8px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);padding:8px}
+.foot{position:fixed;left:0;right:0;bottom:0;background:var(--card);color:var(--ink);box-shadow:0 -2px 10px rgba(0,0,0,.18);padding:10px max(4vw,16px);display:flex;gap:12px;align-items:center;flex-wrap:wrap;z-index:5}
+.foot button{font:inherit;font-weight:700;min-height:44px;padding:0 18px;border-radius:22px;border:0;background:#2350d8;color:#fff;cursor:pointer}
+.foot span{flex:1}
+#out{width:100%;min-height:90px;font:inherit;font-size:16px;display:none}
+.note{max-width:1240px;margin:22px auto 0;padding:0 max(4vw,16px);color:var(--on);opacity:.85;font-size:14px}
+@media (prefers-reduced-motion:no-preference){.say:active{transform:scale(.92)}}
+</style>
+</head>
+<body>
+<header class="band">
+ <h1>50 字樣本</h1>
+ <p class="lead">請家長檢查：中文、音標、例句是否正確自然。點按鈕可聽發音，有問題的字按「有問題」寫下原因，最後按「複製回饋」貼回對話。這頁是檢查內容用的，不是孩子的 App 畫面。</p>
+ <div class="stats">
+  <div><b>50</b><span>單字</span></div>
+  <div><b>150</b><span>例句（每字 3 種文法）</span></div>
+  <div><b>5</b><span>情境分組</span></div>
+ </div>
+ <div class="bar" id="themes"></div>
+ <div class="bar">
+  <button id="ph-kk" aria-pressed="true">KK 音標</button>
+  <button id="ph-ipa" aria-pressed="false">IPA 音標</button>
+  <span class="sep"></span>
+  <button id="sp-n" aria-pressed="true">正常語速</button>
+  <button id="sp-s" aria-pressed="false">慢速</button>
+ </div>
+</header>
+<main class="grid" id="grid"></main>
+<p class="note">emoji 圖示和例句上方的「小劇場」都使用 iPad 內建 emoji，不另外下載圖片。發音使用 iPad 內建語音，實際音質以孩子使用的 iPad 為準。</p>
+<div class="foot">
+ <span id="cnt">還沒有標記問題</span>
+ <button id="copy">複製回饋</button>
+ <textarea id="out" readonly aria-label="回饋文字"></textarea>
+</div>
+<script>
+const DATA = /*DATA*/;
+</script>
+<script>
+{
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const spk = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const words = DATA.words;
+let state = {ph:'kk', slow:false, theme:'all', flags:{}};
+try { Object.assign(state, JSON.parse(localStorage.getItem('gept-sample50') || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem('gept-sample50', JSON.stringify(state)); } catch (e) {} };
+
+function variants(w) {
+  const base = [w.word];
+  Object.values(w.forms || {}).forEach(v => { const m = String(v).match(/[A-Za-z][A-Za-z' ]*[A-Za-z]/); if (m) base.push(m[0].trim()); });
+  const out = new Set();
+  base.forEach(b => { out.add(b); if (!b.includes(' ')) ['s','es','ed','d','ing','ly','er','est'].forEach(s => out.add(b + s)); if (/y$/.test(b)) ['ies','ied','ier','iest'].forEach(s => out.add(b.slice(0,-1) + s)); if (/e$/.test(b)) out.add(b.slice(0,-1) + 'ing'); });
+  return [...out].sort((a,b) => b.length - a.length);
+}
+function highlight(en, w) {
+  const re = new RegExp('\\b(' + variants(w).map(v => v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|') + ')\\b', 'gi');
+  return en.split(re).map((p, k) => k % 2 ? '<mark>' + esc(p) + '</mark>' : esc(p)).join('');
+}
+const tierTxt = t => '難度 ' + '●'.repeat(t) + '○'.repeat(3 - t);
+
+function card(w, i) {
+  const ph = state.ph === 'kk' ? '[' + w.kk + ']' : '/' + w.ipa.replace(/\./g,'') + '/';
+  const forms = Object.entries(w.forms || {}).map(([k,v]) => `<span class="chip">${esc(k)} <b>${esc(v)}</b></span>`).join('');
+  const col = (w.colloc || []).map(([e,z]) => `<span class="chip"><b>${esc(e)}</b> ${esc(z)}</span>`).join('');
+  const der = (w.derived || []).map(([e,z]) => `<span class="chip">衍生 <b>${esc(e)}</b> ${esc(z)}</span>`).join('');
+  const conf = (w.confuse || []).map(([e,z]) => `<b>${esc(e)}</b> ${esc(z)}`).join('、');
+  const f = state.flags[w.word];
+  return `<article class="card${f ? ' flag' : ''}" data-i="${i}">
+   <div class="top">
+    ${w.emoji ? `<div class="pic" aria-hidden="true">${esc(w.emoji)}</div>` : `<div class="pic draw">孩子自己畫</div>`}
+    <div><h2 class="word">${esc(w.word)}</h2><div class="ph">${esc(ph)}</div><div class="syl">${esc(w.syll)}</div></div>
+    <button class="say" data-say="${esc(w.word)}" aria-label="念出 ${esc(w.word)}">${spk}</button>
+   </div>
+   <p class="zh"><span class="tier">${tierTxt(w.tier)}</span><i>${esc(w.pos)}</i>${esc(w.zh)}</p>
+   ${forms || col || der ? `<div class="chips">${forms}${col}${der}</div>` : ''}
+   ${conf ? `<div class="warn">易混淆：${conf}</div>` : ''}
+   ${w.tip ? `<div class="warn">提醒：${esc(w.tip)}</div>` : ''}
+   <ol class="sents">${w.sentences.map(s => `<li>
+     <div class="strip" aria-hidden="true">${esc(s.pic)}</div>
+     <div class="en">${highlight(s.en, w)}</div>
+     <button class="say sm" data-say="${esc(s.en)}" aria-label="念出例句">${spk}</button>
+     <div class="sz">${esc(s.zh)}</div>
+     <span class="g">${esc(s.g)}</span></li>`).join('')}</ol>
+   <div class="fb">
+    <button data-flag="${esc(w.word)}">${f ? '已標記有問題' : '有問題'}</button>
+    ${f ? `<textarea id="n-${i}" data-note="${esc(w.word)}" placeholder="哪裡有問題？例如：第 2 句不自然、中文要改成…">${esc(f.note || '')}</textarea>` : ''}
+   </div></article>`;
+}
+
+const grid = document.getElementById('grid');
+function render() {
+  const list = words.map((w,i) => [w,i]).filter(([w]) => state.theme === 'all' || w.theme === state.theme);
+  grid.innerHTML = list.map(([w,i]) => card(w,i)).join('');
+  const n = Object.keys(state.flags).length;
+  document.getElementById('cnt').textContent = n ? `已標記 ${n} 個字有問題` : '還沒有標記問題';
+  document.querySelectorAll('#themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.t === state.theme));
+  document.getElementById('ph-kk').setAttribute('aria-pressed', state.ph === 'kk');
+  document.getElementById('ph-ipa').setAttribute('aria-pressed', state.ph === 'ipa');
+  document.getElementById('sp-n').setAttribute('aria-pressed', !state.slow);
+  document.getElementById('sp-s').setAttribute('aria-pressed', state.slow);
+  save();
+}
+
+const themes = [['all','全部']].concat(Object.entries(DATA.themes));
+document.getElementById('themes').innerHTML = themes.map(([k,v]) => `<button data-t="${esc(k)}">${esc(v)}</button>`).join('');
+document.getElementById('themes').addEventListener('click', e => { const b = e.target.closest('button'); if (b) { state.theme = b.dataset.t; render(); } });
+document.getElementById('ph-kk').onclick = () => { state.ph = 'kk'; render(); };
+document.getElementById('ph-ipa').onclick = () => { state.ph = 'ipa'; render(); };
+document.getElementById('sp-n').onclick = () => { state.slow = false; render(); };
+document.getElementById('sp-s').onclick = () => { state.slow = true; render(); };
+
+let voice = null;
+function pickVoice() {
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  const us = vs.filter(v => /en[-_]US/i.test(v.lang));
+  voice = us.find(v => /Samantha|Ava|Allison|Google US/i.test(v.name)) || us[0] || vs.find(v => /^en/i.test(v.lang)) || null;
+}
+if (window.speechSynthesis) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function say(text) {
+  try {
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = 'en-US'; if (voice) u.voice = voice;
+    u.rate = state.slow ? 0.6 : (text.includes(' ') ? 0.9 : 0.85);
+    speechSynthesis.speak(u);
+  } catch (e) { document.getElementById('cnt').textContent = '這個瀏覽器無法播放語音'; }
+}
+
+grid.addEventListener('click', e => {
+  const s = e.target.closest('[data-say]'); if (s) { say(s.dataset.say); return; }
+  const f = e.target.closest('[data-flag]');
+  if (f) { const k = f.dataset.flag; if (state.flags[k]) delete state.flags[k]; else state.flags[k] = {note:''}; render();
+    const t = document.querySelector(`[data-note="${CSS.escape(k)}"]`); if (t) t.focus(); }
+});
+grid.addEventListener('input', e => { const k = e.target.dataset.note; if (k && state.flags[k]) { state.flags[k].note = e.target.value; save(); } });
+
+document.getElementById('copy').onclick = async () => {
+  const lines = Object.entries(state.flags).map(([k,v]) => `- ${k}：${v.note || '（未填原因）'}`);
+  const txt = lines.length ? '【50 字樣本回饋】\n' + lines.join('\n') : '【50 字樣本回饋】內容都 OK';
+  const out = document.getElementById('out');
+  const btn = document.getElementById('copy');
+  if (out.style.display === 'block') { out.style.display = 'none'; btn.textContent = '複製回饋'; render(); return; }
+  try { await navigator.clipboard.writeText(txt); document.getElementById('cnt').textContent = '已複製，請貼回對話'; }
+  catch (err) { out.value = txt; out.style.display = 'block'; btn.textContent = '關閉文字欄'; out.select(); document.getElementById('cnt').textContent = '無法自動複製，請手動複製下方文字，複製完按「關閉文字欄」'; }
+};
+
+const hot = window.claude?.hot;
+hot?.snapshot?.(() => state);
+const start = d => { if (d && d.flags) Object.assign(state, d); render(); };
+hot?.ready ? hot.ready(start) : start(hot?.data ?? {});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dev-dist/
+*.log
+.claude/settings.local.json
+
+# LTTC material and the full word file stay on this computer only
+private/
+data/gept_elementary_official.json
+preview/

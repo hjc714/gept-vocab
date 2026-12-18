@@ -1,0 +1,44 @@
+import { useEffect, useState } from 'react';
+import { loadBank, type Bank } from './data';
+import { Handwrite } from './screens/Handwrite';
+import { Home } from './screens/Home';
+import { MapScreen } from './screens/MapScreen';
+import { Parent } from './screens/Parent';
+import { Placement } from './screens/Placement';
+import { Practice } from './screens/Practice';
+import { Session } from './screens/Session';
+import { setSlow } from './speech';
+import { useStore } from './store';
+import type { Entry } from './types';
+
+type Route =
+  | { name: 'home' }
+  | { name: 'session'; reviews: Entry[]; news: Entry[] }
+  | { name: 'practice' | 'handwrite' | 'map' | 'parent' | 'placement' };
+
+export function App() {
+  const s = useStore();
+  const [bank, setBank] = useState<Bank | null>(null);
+  const [err, setErr] = useState('');
+  const [route, setRoute] = useState<Route>({ name: 'home' });
+
+  useEffect(() => { loadBank().then(setBank).catch(e => setErr(String(e))); }, []);
+  useEffect(() => { setSlow(s.settings.slow); }, [s.settings.slow]);
+  useEffect(() => { window.scrollTo(0, 0); }, [route]);
+
+  if (err) return <div className="loading">資料載入失敗，請重新整理<br /><small>{err}</small></div>;
+  if (!bank) return <div className="loading">載入中…</div>;
+
+  const home = () => setRoute({ name: 'home' });
+  switch (route.name) {
+    case 'session':
+      return <Session bank={bank} reviews={route.reviews} news={route.news} mode={s.settings.mode} onExit={home} />;
+    case 'practice': return <Practice bank={bank} onExit={home} />;
+    case 'handwrite': return <Handwrite bank={bank} onExit={home} />;
+    case 'map': return <MapScreen bank={bank} onExit={home} />;
+    case 'parent': return <Parent bank={bank} onExit={home} />;
+    case 'placement': return <Placement bank={bank} onExit={home} />;
+    default:
+      return <Home bank={bank} go={name => setRoute({ name })} start={(reviews, news) => setRoute({ name: 'session', reviews, news })} />;
+  }
+}
