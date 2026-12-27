@@ -46,6 +46,9 @@ export interface WeekMark {
   spDay?: string;
 }
 
+/** An unfinished practice: question i of n, plus what is needed to carry on. */
+export interface Resume { day: string; i: number; n: number; data: unknown }
+
 export interface AppState {
   v: 1;
   cards: Record<string, CardRec>;
@@ -53,6 +56,7 @@ export interface AppState {
   settings: Settings;
   placementDone: boolean;
   weeks?: Record<string, Record<string, WeekMark>>;
+  resume?: Record<string, Resume>;
 }
 
 export interface Answer { correct: boolean; hinted: boolean; ms: number; type: QType }

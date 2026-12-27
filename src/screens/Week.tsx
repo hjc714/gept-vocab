@@ -3,12 +3,38 @@ import { Icon } from '../components/Icon';
 import { Speller } from '../components/Speller';
 import { SpeakBtn } from '../components/WordCard';
 import { say } from '../speech';
+import { clearResume, getResume, pausedWeek, saveResume } from '../resume';
 import { Rating, review } from '../srs';
 import { bumpDay, getState, setState, useStore } from '../store';
 import { dayKey, daysBetween, shuffle } from '../utils';
 import { dateLabel, mark, markSpell, marksOf, sayOf, sortWeeks, spellItems, todayItems, type Week, type WeekItem } from '../weeks';
 
 type Step = { kind: 'learn' | 'q'; it: WeekItem; retry?: boolean };
+
+/** An unfinished practice, saved by the English on the sheet. */
+interface Saved { steps: [kind: 'learn' | 'q', en: string, retry: boolean][]; missed: string[]; pool?: string[]; done?: string[] }
+interface Old { i: number; steps: Step[]; missed: WeekItem[]; pool: WeekItem[]; done: string[] }
+
+const pack = (steps: Step[], missed: WeekItem[], more?: Partial<Saved>): Saved =>
+  ({ steps: steps.map(x => [x.kind, x.it.en, !!x.retry]), missed: missed.map(x => x.en), ...more });
+
+/** undefined when the list has changed since and a word is gone. */
+function unpack(week: Week, i: number, d: Saved): Old | undefined {
+  const by = new Map(week.items.map(it => [it.en, it]));
+  if (![...d.steps.map(x => x[1]), ...d.missed, ...(d.pool ?? [])].every(en => by.has(en))) return undefined;
+  const get = (en: string) => by.get(en)!;
+  return { i, steps: d.steps.map(([kind, en, retry]) => ({ kind, it: get(en), retry })), missed: d.missed.map(get), pool: (d.pool ?? []).map(get), done: d.done ?? [] };
+}
+
+/** Keep the place while practising; forget it once finished. */
+function useKeep(key: string | undefined, at: number, steps: Step[], missed: WeekItem[], more?: Partial<Saved>) {
+  const extra = JSON.stringify(more);
+  useEffect(() => {
+    if (!key) return;
+    if (at >= steps.length) clearResume(key);
+    else if (at > 0) saveResume(key, at, steps.length, pack(steps, missed, extra ? JSON.parse(extra) : undefined));
+  }, [key, at, steps, missed, extra]);
+}
 
 function Answer({ it }: { it: WeekItem }) {
   const s = useStore();
@@ -45,9 +71,10 @@ function record(week: Week, it: WeekItem, ok: boolean) {
 }
 
 /** See the English, say it, then check the sound and meaning — the way the class tests it. */
-function Run({ week, items, learn, onMatch, onExit }: { week: Week; items: WeekItem[]; learn: boolean; onMatch: () => void; onExit: () => void }) {
+function Run({ week, items, learn, old: past, keep, onMatch, onExit }: { week: Week; items: WeekItem[]; learn: boolean; old?: Old; keep?: string; onMatch: () => void; onExit: () => void }) {
   const s = useStore();
   const [steps, setSteps] = useState<Step[]>(() => {
+    if (past) return past.steps;
     const marks = marksOf(s, week.id);
     const old = learn ? items.filter(it => marks[it.en]) : items;
     const news = learn ? items.filter(it => !marks[it.en]) : [];
@@ -58,9 +85,10 @@ function Run({ week, items, learn, onMatch, onExit }: { week: Week; items: WeekI
     }
     return out;
   });
-  const [i, setI] = useState(0);
+  const [i, setI] = useState(past?.i ?? 0);
   const [open, setOpen] = useState(false);
-  const [missed, setMissed] = useState<WeekItem[]>([]);
+  const [missed, setMissed] = useState<WeekItem[]>(past?.missed ?? []);
+  useKeep(keep, i, steps, missed);
   const started = useRef(Date.now());
   const step = steps[i];
 
@@ -128,17 +156,19 @@ function Run({ week, items, learn, onMatch, onExit }: { week: Week; items: WeekI
 }
 
 /** The written part of the class test: for each Chinese meaning, find the English among all the words. */
-function Match({ week, items, onSpell, onExit }: { week: Week; items: WeekItem[]; onSpell?: () => void; onExit: () => void }) {
-  const [pool] = useState(() => shuffle(items));
-  const [asks, setAsks] = useState<{ it: WeekItem; retry?: boolean }[]>(() => shuffle(items).map(it => ({ it })));
-  const [i, setI] = useState(0);
+function Match({ week, items, old, keep, onSpell, onExit }: { week: Week; items: WeekItem[]; old?: Old; keep?: string; onSpell?: () => void; onExit: () => void }) {
+  const [pool] = useState(() => old?.pool ?? shuffle(items));
+  const [asks, setAsks] = useState<Step[]>(() => old?.steps ?? shuffle(items).map(it => ({ kind: 'q', it })));
+  const [i, setI] = useState(old?.i ?? 0);
   const [picked, setPicked] = useState<string | null>(null);
-  const [done, setDone] = useState<Set<string>>(new Set());
-  const [missed, setMissed] = useState<WeekItem[]>([]);
+  const [done, setDone] = useState<Set<string>>(() => new Set(old?.done));
+  const [missed, setMissed] = useState<WeekItem[]>(old?.missed ?? []);
   const started = useRef(Date.now());
   useEffect(() => () => { bumpDay({ seconds: Math.round((Date.now() - started.current) / 1000) }); }, []);
 
   const ask = asks[i];
+  // an answered question is already saved, so carry on after it
+  useKeep(keep, picked === null ? i : i + 1, asks, missed, { pool: pool.map(p => p.en), done: [...done, ...(ask && picked === ask.it.en ? [picked] : [])] });
   const next = () => { setPicked(null); setI(n => n + 1); };
   const choose = (en: string) => {
     if (picked !== null) return;
@@ -147,7 +177,7 @@ function Match({ week, items, onSpell, onExit }: { week: Week; items: WeekItem[]
     setPicked(en);
     say(sayOf(it));
     if (!retry) { record(week, it, ok); if (!ok) setMissed(m => [...m, it]); }
-    if (!ok) { setAsks(a => [...a, { it, retry: true }]); return; }
+    if (!ok) { setAsks(a => [...a, { kind: 'q', it, retry: true }]); return; }
     setTimeout(() => { setDone(d => new Set(d).add(it.en)); next(); }, 700);
   };
 
@@ -189,12 +219,13 @@ function Match({ week, items, onSpell, onExit }: { week: Week; items: WeekItem[]
 }
 
 /** Spelling: letter tiles the first time, the full keyboard once that has worked on an earlier day. */
-function Spell({ week, items, onExit }: { week: Week; items: WeekItem[]; onExit: () => void }) {
-  const [asks, setAsks] = useState<{ it: WeekItem; retry?: boolean }[]>(() => items.map(it => ({ it })));
+function Spell({ week, items, old, keep, onExit }: { week: Week; items: WeekItem[]; old?: Old; keep?: string; onExit: () => void }) {
+  const [asks, setAsks] = useState<Step[]>(() => old?.steps ?? items.map(it => ({ kind: 'q', it })));
   const [level] = useState(() => { const m = marksOf(getState(), week.id); return new Map(items.map(it => [it.en, m[it.en]?.sp ?? 0])); });
-  const [i, setI] = useState(0);
+  const [i, setI] = useState(old?.i ?? 0);
   const [wrong, setWrong] = useState(false);
-  const [missed, setMissed] = useState<WeekItem[]>([]);
+  const [missed, setMissed] = useState<WeekItem[]>(old?.missed ?? []);
+  useKeep(keep, wrong ? i + 1 : i, asks, missed);
   const started = useRef(Date.now());
   const ask = asks[i];
   useEffect(() => () => { bumpDay({ seconds: Math.round((Date.now() - started.current) / 1000) }); }, []);
@@ -212,7 +243,7 @@ function Spell({ week, items, onExit }: { week: Week; items: WeekItem[]; onExit:
       if (!ok) setMissed(m => [...m, it]);
     }
     if (ok) { next(); return; }
-    setAsks(a => [...a, { it, retry: true }]);
+    setAsks(a => [...a, { kind: 'q', it, retry: true }]);
     setWrong(true);
     say(sayOf(it));
   };
@@ -269,20 +300,39 @@ function WordRows({ items, week }: { items: WeekItem[]; week?: Week }) {
   );
 }
 
+type Kind = 'learn' | 'say' | 'match' | 'spell';
+/** What can be left unfinished: the day's words, their matching, spelling, and the two full runs. */
+type Slot = 'learn' | 'today' | 'spell' | 'say' | 'match';
+const SLOT_KIND: Record<Slot, Kind> = { learn: 'learn', today: 'match', spell: 'spell', say: 'say', match: 'match' };
+
 export function WeekScreen({ weeks, onExit }: { weeks: Week[]; onExit: () => void }) {
   const s = useStore();
   const today = dayKey();
   const sorted = sortWeeks(weeks, today);
-  const [id, setId] = useState(sorted[0]?.id ?? '');
-  const [run, setRun] = useState<null | { items: WeekItem[]; kind: 'learn' | 'say' | 'match' | 'spell' }>(null);
+  const [id, setId] = useState(() => pausedWeek(s) ?? sorted[0]?.id ?? '');
+  const [run, setRun] = useState<null | { items: WeekItem[]; kind: Kind; old?: Old; keep?: string }>(null);
+  const [ask, setAsk] = useState<null | 'say' | 'match'>(null);
   const week = sorted.find(w => w.id === id) ?? sorted[0];
 
   if (!week) return null;
   const leave = () => { setRun(null); window.scrollTo(0, 0); };
+  const key = (slot: Slot) => `week:${week.id}:${slot}`;
+  /** the day's work changes tomorrow; the two full runs can be finished any day */
+  const paused = (slot: Slot) => getResume(s, key(slot), slot !== 'say' && slot !== 'match');
+  const fresh = (slot: Slot, items: WeekItem[]) => { clearResume(key(slot)); setAsk(null); setRun({ items, kind: SLOT_KIND[slot], keep: key(slot) }); };
+  /** carry on where it was left, or start with `items` */
+  const go = (slot: Slot, items: WeekItem[]) => {
+    const r = paused(slot);
+    const old = r && unpack(week, r.i, r.data as Saved);
+    if (!old) { fresh(slot, items); return; }
+    const all = old.pool.length ? old.pool : old.steps.filter(x => x.kind === 'q' && !x.retry).map(x => x.it);
+    setAsk(null);
+    setRun({ items: all, kind: SLOT_KIND[slot], old, keep: key(slot) });
+  };
   const toSpell = spellItems(week, marksOf(s, week.id), today);
-  if (run?.kind === 'match') return <Match week={week} items={run.items} onSpell={toSpell.length ? () => setRun({ items: toSpell, kind: 'spell' }) : undefined} onExit={leave} />;
-  if (run?.kind === 'spell') return <Spell week={week} items={run.items} onExit={leave} />;
-  if (run) return <Run week={week} items={run.items} learn={run.kind === 'learn'} onMatch={() => setRun({ items: run.items, kind: 'match' })} onExit={leave} />;
+  if (run?.kind === 'match') return <Match week={week} items={run.items} old={run.old} keep={run.keep} onSpell={toSpell.length ? () => go('spell', toSpell) : undefined} onExit={leave} />;
+  if (run?.kind === 'spell') return <Spell week={week} items={run.items} old={run.old} keep={run.keep} onExit={leave} />;
+  if (run) return <Run week={week} items={run.items} learn={run.kind === 'learn'} old={run.old} keep={run.keep} onMatch={() => fresh('today', run.items)} onExit={leave} />;
 
   const marks = marksOf(s, week.id);
   const queue = todayItems(week, marks, today);
@@ -290,6 +340,9 @@ export function WeekScreen({ weeks, onExit }: { weeks: Week[]; onExit: () => voi
   const weak = week.items.filter(it => marks[it.en] && !marks[it.en].ok);
   const spelled = week.items.filter(it => marks[it.en]?.sp === 2).length;
   const left = daysBetween(today, week.test);
+  const at = (slot: Slot) => { const r = paused(slot); return r && `${r.i + 1}/${r.n}`; };
+  const main: Slot = !paused('learn') && paused('today') ? 'today' : 'learn';
+  const spellNote = week.items.some(it => (marks[it.en]?.sp ?? 0) < 2 && marks[it.en]?.spDay === today) ? '明天再拼' : spelled === week.items.length ? '都會拼了' : '先練今天的';
 
   return (
     <div className="screen weekscr">
@@ -313,21 +366,35 @@ export function WeekScreen({ weeks, onExit }: { weeks: Week[]; onExit: () => voi
         </div>
         <div className="pbar thick"><div style={{ width: `${(good / week.items.length) * 100}%` }} /></div>
         <div className="wspell"><Icon name="pencil" size={16} /> 會拼 {spelled}</div>
-        {queue.length > 0 && (
-          <button className="primary big start" onClick={() => setRun({ items: queue, kind: 'learn' })}>
-            <Icon name="play" size={28} fill /> 今天的 {queue.length} 個
+        {(at(main) || queue.length > 0) && (
+          <button className="primary big start" onClick={() => go(main, queue)}>
+            <Icon name="play" size={28} fill /> {at(main) ? <>{main === 'today' ? '繼續配中文' : '繼續'} <small>{at(main)}</small></> : `今天的 ${queue.length} 個`}
           </button>
         )}
-        {queue.length === 0 && left >= 0 && <div className="alldone"><Icon name="check" size={32} /> 今天的完成了！</div>}
+        {!at(main) && queue.length === 0 && left >= 0 && <div className="alldone"><Icon name="check" size={32} /> 今天的完成了！</div>}
         <div className="row2">
           {weak.length > 0 && <button className="secondary" onClick={() => setRun({ items: weak, kind: 'say' })}><Icon name="repeat" /> 不會的 {weak.length} 個</button>}
-          <button className="secondary" onClick={() => setRun({ items: shuffle(week.items), kind: 'say' })}><Icon name="speaker" /> 唸 {week.items.length} 個</button>
-          <button className="secondary" onClick={() => setRun({ items: week.items, kind: 'match' })}><Icon name="target" /> 配中文 {week.items.length} 個</button>
-          {toSpell.length > 0 && <button className="secondary" onClick={() => setRun({ items: toSpell, kind: 'spell' })}><Icon name="pencil" /> 拼字 {toSpell.length} 個</button>}
+          <button className="secondary" onClick={() => (at('say') ? setAsk('say') : fresh('say', shuffle(week.items)))}><Icon name="speaker" /> 唸 {at('say') ?? `${week.items.length} 個`}</button>
+          <button className="secondary" onClick={() => (at('match') ? setAsk('match') : fresh('match', week.items))}><Icon name="target" /> 配中文 {at('match') ?? `${week.items.length} 個`}</button>
+          <button className="secondary spellbtn" disabled={!at('spell') && toSpell.length === 0} onClick={() => go('spell', toSpell)}>
+            <Icon name="pencil" /> <span>拼字{at('spell') || toSpell.length > 0 ? ` ${at('spell') ?? `${toSpell.length} 個`}` : <small>{spellNote}</small>}</span>
+          </button>
         </div>
       </section>
 
       <WordRows items={week.items} week={week} />
+
+      {ask && (
+        <div className="modal" role="dialog" aria-modal="true" onClick={() => setAsk(null)}>
+          <div className="sheet" onClick={e => e.stopPropagation()}>
+            <p>上次做到 {at(ask)}</p>
+            <div className="row2">
+              <button className="secondary" onClick={() => fresh(ask, shuffle(week.items))}>重新開始</button>
+              <button className="primary" onClick={() => go(ask, week.items)}>繼續</button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

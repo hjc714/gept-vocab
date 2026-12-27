@@ -4,7 +4,9 @@ import type { Bank } from '../data';
 import { estimateMinutes, planToday, unlearned } from '../session';
 import { level } from '../srs';
 import { setState, streak, updateSettings, useStore } from '../store';
-import type { Entry, Mode } from '../types';
+import type { Entry, Mode, Resume } from '../types';
+import { clearResume, getResume, pausedWeek } from '../resume';
+import { SESSION_KEY } from './Session';
 import { dayKey } from '../utils';
 import { dateLabel, marksOf, sortWeeks, todayItems, type Week } from '../weeks';
 
@@ -17,7 +19,7 @@ const MODES: { id: Mode; icon: string; label: string }[] = [
 
 export type Go = (to: 'practice' | 'handwrite' | 'map' | 'parent' | 'placement' | 'search' | 'week') => void;
 
-export function Home({ bank, weeks, go, start }: { bank: Bank; weeks: Week[]; go: Go; start: (reviews: Entry[], news: Entry[]) => void }) {
+export function Home({ bank, weeks, go, start }: { bank: Bank; weeks: Week[]; go: Go; start: (reviews: Entry[], news: Entry[], resume?: Resume) => void }) {
   const s = useStore();
   const left = unlearned(s, bank).length;
   const [n, setN] = useState(Math.min(s.settings.newPerDay, left));
@@ -31,6 +33,7 @@ export function Home({ bank, weeks, go, start }: { bank: Bank; weeks: Week[]; go
   const today = s.days[dayKey()];
   const coming = sortWeeks(weeks).filter(w => w.test >= dayKey());
   const weekToday = coming.reduce((n, w) => n + todayItems(w, marksOf(s, w.id)).length, 0);
+  const paused = getResume(s, SESSION_KEY, true);
   const nothing = plan.reviews.length === 0 && plan.news.length === 0;
 
   return (
@@ -77,7 +80,14 @@ export function Home({ bank, weeks, go, start }: { bank: Bank; weeks: Week[]; go
           ))}
         </div>
 
-        {nothing ? (
+        {paused ? (
+          <>
+            <button className="primary big start" onClick={() => start([], [], paused)}>
+              <Icon name="play" size={28} fill /> 繼續 <small>{paused.i + 1}/{paused.n}</small>
+            </button>
+            <button className="link again" onClick={() => clearResume(SESSION_KEY)}>不繼續，重新排</button>
+          </>
+        ) : nothing ? (
           <div className="alldone"><Icon name="check" size={36} /> {today?.total ? '今天的任務完成了！' : '目前沒有要複習的字'}</div>
         ) : (
           <button className="primary big start" onClick={() => start(plan.reviews, plan.news)}>
@@ -91,7 +101,7 @@ export function Home({ bank, weeks, go, start }: { bank: Bank; weeks: Week[]; go
         <button className="weekrow" onClick={() => go('week')}>
           <Icon name="book" size={34} />
           <span><b>本週單字</b>{coming[0] && <small>{dateLabel(coming[0].test)}考試</small>}</span>
-          {coming.length > 0 && <em>{weekToday > 0 ? `今天 ${weekToday} 個` : <Icon name="check" size={28} />}</em>}
+          {coming.length > 0 && <em>{pausedWeek(s) ? '繼續' : weekToday > 0 ? `今天 ${weekToday} 個` : <Icon name="check" size={28} />}</em>}
         </button>
       )}
 

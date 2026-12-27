@@ -7,14 +7,32 @@ import { WordCard } from '../components/WordCard';
 import type { Bank } from '../data';
 import { makeQuestion, pickType, type Question } from '../quiz';
 import { say } from '../speech';
+import { clearResume, saveResume } from '../resume';
 import { gradeOf, Rating, review } from '../srs';
 import { bumpDay, getState, setState, streak, useStore } from '../store';
-import type { Answer, Entry, Mode } from '../types';
+import type { Answer, Entry, Mode, Resume } from '../types';
 import { shuffle } from '../utils';
 
 type Step =
   | { kind: 'learn'; entry: Entry }
   | { kind: 'q'; entry: Entry; isNew: boolean; retry?: boolean };
+
+type Tally = { right: number; total: number; news: number; reviews: number };
+/** Saved by word, because entries themselves live in the word bank. */
+interface Saved { steps: [kind: 'learn' | 'q', word: string, isNew: boolean, retry: boolean][]; skip: string[]; tally: Tally }
+
+export const SESSION_KEY = 'home';
+
+/** Rebuild a saved session; undefined when a word is no longer in the bank. */
+function restore(bank: Bank, d: Saved): { steps: Step[]; skip: string[]; tally: Tally } | undefined {
+  const steps: Step[] = [];
+  for (const [kind, word, isNew, retry] of d.steps) {
+    const entry = bank.entries.get(word);
+    if (!entry) return undefined;
+    steps.push(kind === 'learn' ? { kind, entry } : { kind, entry, isNew, retry });
+  }
+  return { steps, skip: d.skip, tally: d.tally };
+}
 
 function buildSteps(reviews: Entry[], news: Entry[]): Step[] {
   const steps: Step[] = reviews.map(entry => ({ kind: 'q', entry, isNew: false }));
@@ -26,17 +44,18 @@ function buildSteps(reviews: Entry[], news: Entry[]): Step[] {
   return steps;
 }
 
-export function Session({ bank, reviews, news, mode, onExit }: {
-  bank: Bank; reviews: Entry[]; news: Entry[]; mode: Mode; onExit: () => void;
+export function Session({ bank, reviews, news, mode, resume, keep, onExit }: {
+  bank: Bank; reviews: Entry[]; news: Entry[]; mode: Mode; resume?: Resume; /** save the place when left unfinished */ keep?: boolean; onExit: () => void;
 }) {
   const s = useStore();
-  const [steps, setSteps] = useState<Step[]>(() => buildSteps(reviews, news));
-  const [idx, setIdx] = useState(0);
+  const [old] = useState(() => resume && restore(bank, resume.data as Saved));
+  const [steps, setSteps] = useState<Step[]>(() => old?.steps ?? buildSteps(reviews, news));
+  const [idx, setIdx] = useState(old ? resume!.i : 0);
   const [fb, setFb] = useState<null | { correct: boolean; shown?: string }>(null);
-  const [skip, setSkip] = useState<Set<string>>(new Set());
+  const [skip, setSkip] = useState<Set<string>>(() => new Set(old?.skip));
   const [checking, setChecking] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
-  const tally = useRef({ right: 0, total: 0, news: 0, reviews: 0 });
+  const tally = useRef<Tally>(old ? { ...old.tally } : { right: 0, total: 0, news: 0, reviews: 0 });
   const started = useRef(Date.now());
 
   // add study time when leaving the session
@@ -54,15 +73,31 @@ export function Session({ bank, reviews, news, mode, onExit }: {
   }, [step, bank, mode]);
 
   // move on, skipping quiz steps of words the child said they already knew
-  const advance = (skipSet: Set<string>) => {
-    setFb(null); setChecking(false);
+  const after = (skipSet: Set<string>) => {
     let n = idx + 1;
     while (n < steps.length) {
       const st = steps[n];
       if (st.kind === 'q' && !st.retry && skipSet.has(st.entry.word)) n++; else break;
     }
-    setIdx(n);
+    return n;
   };
+  const advance = (skipSet: Set<string>) => {
+    setFb(null); setChecking(false);
+    setIdx(after(skipSet));
+  };
+
+  // remember the place; an answered question is already saved, so carry on after it
+  useEffect(() => {
+    if (!keep) return;
+    const at = fb ? after(skip) : idx;
+    if (at >= steps.length) { clearResume(SESSION_KEY); return; }
+    if (at === 0) return;
+    const data: Saved = {
+      steps: steps.map(x => [x.kind, x.entry.word, x.kind === 'q' && x.isNew, x.kind === 'q' && !!x.retry]),
+      skip: [...skip], tally: tally.current,
+    };
+    saveResume(SESSION_KEY, at, steps.length, data);
+  }, [keep, idx, fb, steps, skip]);
   const next = () => advance(skip);
 
   const onAnswer = (a: Answer) => {
@@ -143,7 +178,7 @@ export function Session({ bank, reviews, news, mode, onExit }: {
       {confirmExit && (
         <div className="modal" role="dialog" aria-modal="true">
           <div className="sheet">
-            <p>要先離開嗎？<br /><small>做過的題目都已經存好了</small></p>
+            <p>要先離開嗎？<br /><small>{keep ? '下次會從這裡繼續' : '做過的題目都已經存好了'}</small></p>
             <div className="row2">
               <button className="secondary" onClick={() => setConfirmExit(false)}>繼續</button>
               <button className="primary" onClick={onExit}>離開</button>

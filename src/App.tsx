@@ -11,12 +11,12 @@ import { Session } from './screens/Session';
 import { WeekScreen } from './screens/Week';
 import { setSlow } from './speech';
 import { useStore } from './store';
-import type { Entry } from './types';
+import type { Entry, Resume } from './types';
 import { savedWeeks, syncWeeks, withWeeks, type Week } from './weeks';
 
 type Route =
   | { name: 'home' }
-  | { name: 'session'; reviews: Entry[]; news: Entry[] }
+  | { name: 'session'; reviews: Entry[]; news: Entry[]; resume?: Resume; keep?: boolean }
   | { name: 'practice' | 'handwrite' | 'map' | 'parent' | 'placement' | 'search' | 'week' };
 
 export function App() {
@@ -49,7 +49,7 @@ export function App() {
   const home = () => setRoute({ name: 'home' });
   switch (route.name) {
     case 'session':
-      return <Session bank={bank} reviews={route.reviews} news={route.news} mode={s.settings.mode} onExit={home} />;
+      return <Session bank={bank} reviews={route.reviews} news={route.news} resume={route.resume} keep={route.keep} mode={s.settings.mode} onExit={home} />;
     case 'practice': return <Practice bank={bank} onExit={home} />;
     case 'handwrite': return <Handwrite bank={bank} onExit={home} />;
     case 'map': return <MapScreen bank={bank} onExit={home} />;
@@ -59,6 +59,6 @@ export function App() {
     case 'search':
       return <Search bank={bank} onExit={home} learn={(e, known) => setRoute({ name: 'session', reviews: known ? [e] : [], news: known ? [] : [e] })} />;
     default:
-      return <Home bank={bank} weeks={weeks} go={name => setRoute({ name })} start={(reviews, news) => setRoute({ name: 'session', reviews, news })} />;
+      return <Home bank={bank} weeks={weeks} go={name => setRoute({ name })} start={(reviews, news, resume) => setRoute({ name: 'session', reviews, news, resume, keep: true })} />;
   }
 }
