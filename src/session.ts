@@ -6,14 +6,14 @@ import { dayKey, shuffle } from './utils';
 export function dueWords(s: AppState, bank: Bank): Entry[] {
   const today = dayKey();
   return Object.entries(s.cards)
-    .filter(([w, r]) => bank.entries.has(w) && isDue(r, today))
+    .filter(([w, r]) => bank.entries.has(w) && !bank.busy?.has(w) && isDue(r, today))
     .sort((a, b) => a[1].due.localeCompare(b[1].due))
     .map(([w]) => bank.entries.get(w)!);
 }
 
 /** Words with content the child has not started, in curriculum order. */
 export function unlearned(s: AppState, bank: Bank): Entry[] {
-  return bank.curriculum.filter(e => !s.cards[e.word]);
+  return bank.curriculum.filter(e => !s.cards[e.word] && !bank.busy?.has(e.word));
 }
 
 /**

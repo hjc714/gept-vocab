@@ -6,6 +6,7 @@ import { level } from '../srs';
 import { setState, streak, updateSettings, useStore } from '../store';
 import type { Entry, Mode } from '../types';
 import { dayKey } from '../utils';
+import { dateLabel, marksOf, sortWeeks, todayItems, type Week } from '../weeks';
 
 const MODES: { id: Mode; icon: string; label: string }[] = [
   { id: 'auto', icon: 'sparkle', label: '自動' },
@@ -14,20 +15,22 @@ const MODES: { id: Mode; icon: string; label: string }[] = [
   { id: 'enChoice', icon: 'eye', label: '看英選中' },
 ];
 
-export type Go = (to: 'practice' | 'handwrite' | 'map' | 'parent' | 'placement' | 'search') => void;
+export type Go = (to: 'practice' | 'handwrite' | 'map' | 'parent' | 'placement' | 'search' | 'week') => void;
 
-export function Home({ bank, go, start }: { bank: Bank; go: Go; start: (reviews: Entry[], news: Entry[]) => void }) {
+export function Home({ bank, weeks, go, start }: { bank: Bank; weeks: Week[]; go: Go; start: (reviews: Entry[], news: Entry[]) => void }) {
   const s = useStore();
   const left = unlearned(s, bank).length;
   const [n, setN] = useState(Math.min(s.settings.newPerDay, left));
   const count = Math.min(n, left);
   const plan = planToday(s, bank, count);
   const mins = estimateMinutes(plan.reviews.length, plan.news.length);
-  const learned = Object.keys(s.cards).length;
-  const mastered = Object.values(s.cards).filter(r => level(r) === 3).length;
+  const learned = bank.all.filter(e => s.cards[e.word]).length;
+  const mastered = bank.all.filter(e => level(s.cards[e.word]) === 3).length;
   const total = bank.all.length;
   const days = streak(s);
   const today = s.days[dayKey()];
+  const coming = sortWeeks(weeks).filter(w => w.test >= dayKey());
+  const weekToday = coming.reduce((n, w) => n + todayItems(w, marksOf(s, w.id)).length, 0);
   const nothing = plan.reviews.length === 0 && plan.news.length === 0;
 
   return (
@@ -83,6 +86,14 @@ export function Home({ bank, go, start }: { bank: Bank; go: Go; start: (reviews:
         )}
         {count > 15 && <p className="tip">新字太多，之後每天的複習也會變多喔</p>}
       </section>
+
+      {weeks.length > 0 && (
+        <button className="weekrow" onClick={() => go('week')}>
+          <Icon name="book" size={34} />
+          <span><b>本週單字</b>{coming[0] && <small>{dateLabel(coming[0].test)}考試</small>}</span>
+          {coming.length > 0 && <em>{weekToday > 0 ? `今天 ${weekToday} 個` : <Icon name="check" size={28} />}</em>}
+        </button>
+      )}
 
       <nav className="tiles3">
         <button onClick={() => go('practice')}><Icon name="target" size={34} /><span>自由練習</span></button>

@@ -18,6 +18,7 @@ export interface Question {
 
 /** Which question type to ask, by mode and how well the word is known. */
 export function pickType(mode: Mode, rec: CardRec | undefined, entry: Entry, isNew: boolean): QType {
+  if (entry.custom) return 'choice'; // class phrases are tested on meaning only
   if (mode === 'listenSpell') return 'spellAudio';
   if (mode === 'zhSpell') return 'spellZh';
   if (mode === 'enChoice') return 'choice';

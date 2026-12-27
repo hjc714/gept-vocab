@@ -26,7 +26,7 @@ export function Feedback({ entry, correct, shownAnswer, onNext }: {
       <button className="fb ok" onClick={onNext}>
         <span className="mark"><Icon name="check" size={40} /></span>
         <span className="fbw">{shownAnswer ?? entry.word}</span>
-        {entry.full && <span className="fbp">{phonetic(entry.full, s.settings.phonetic)}</span>}
+        {entry.full?.ipa && <span className="fbp">{phonetic(entry.full, s.settings.phonetic)}</span>}
         <span className="fbz">{entry.zh}</span>
       </button>
     );

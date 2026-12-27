@@ -6,6 +6,34 @@ import { isLeech, level } from '../srs';
 import { replaceState, resetAll, streak, updateSettings, useStore } from '../store';
 import type { AppState } from '../types';
 import { addDays, dayKey, daysBetween } from '../utils';
+import { dateLabel, sortWeeks, type Week, type WeekStatus } from '../weeks';
+
+const SYNC_MSG: Record<WeekStatus, string> = { ok: '已是最新', locked: '請輸入密碼', badpass: '密碼不對，請再輸入一次', offline: '連不上網路，請稍後再試' };
+
+function WeekSetup({ weeks, sync }: { weeks: Week[]; sync: (pass?: string) => Promise<WeekStatus> }) {
+  const [pass, setPass] = useState('');
+  const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [ask, setAsk] = useState(weeks.length === 0);
+  const go = async (p?: string) => {
+    setBusy(true); setMsg('');
+    const r = await sync(p);
+    setBusy(false); setMsg(SYNC_MSG[r]);
+    if (r === 'ok') { setPass(''); setAsk(false); }
+    if (r === 'badpass' || r === 'locked') setAsk(true);
+  };
+  return (
+    <section className="pcard">
+      <h3>本週單字</h3>
+      {weeks.length > 0 && <p>{sortWeeks(weeks).slice(0, 4).map(w => `${dateLabel(w.test)}${w.title}`).join('、')}</p>}
+      <form className="row2" onSubmit={e => { e.preventDefault(); go(ask ? pass : undefined); }}>
+        {ask && <input id="weekpass" className="sbox" value={pass} onChange={e => setPass(e.target.value)} placeholder="密碼" autoCapitalize="none" autoCorrect="off" autoComplete="off" spellCheck={false} />}
+        <button className="secondary" disabled={busy || (ask && !pass.trim())}>{busy ? '讀取中…' : ask ? '開通' : '檢查更新'}</button>
+      </form>
+      {msg && <p role="status">{msg}</p>}
+    </section>
+  );
+}
 
 function Pin({ saved, onOk }: { saved: string; onOk: () => void }) {
   const [v, setV] = useState('');
@@ -38,7 +66,7 @@ function Pin({ saved, onOk }: { saved: string; onOk: () => void }) {
   );
 }
 
-export function Parent({ bank, onExit }: { bank: Bank; onExit: () => void }) {
+export function Parent({ bank, weeks, sync, onExit }: { bank: Bank; weeks: Week[]; sync: (pass?: string) => Promise<WeekStatus>; onExit: () => void }) {
   const s = useStore();
   const [ok, setOk] = useState(false);
   const [msg, setMsg] = useState('');
@@ -47,8 +75,8 @@ export function Parent({ bank, onExit }: { bank: Bank; onExit: () => void }) {
   const dataFile = useRef<HTMLInputElement>(null);
 
   const today = dayKey();
-  const learned = Object.keys(s.cards).length;
-  const lvCounts = [1, 2, 3].map(n => Object.values(s.cards).filter(r => level(r) === n).length);
+  const learned = bank.all.filter(e => s.cards[e.word]).length;
+  const lvCounts = [1, 2, 3].map(n => bank.all.filter(e => level(s.cards[e.word]) === n).length);
   const total = bank.all.length;
   const due = dueWords(s, bank).length;
   const last14 = Array.from({ length: 14 }, (_, i) => addDays(today, i - 13));
@@ -182,6 +210,8 @@ export function Parent({ bank, onExit }: { bank: Bank; onExit: () => void }) {
           <input id="reviewCap" type="number" min={20} max={300} value={s.settings.reviewCap} onChange={e => updateSettings({ reviewCap: Math.max(20, Math.min(300, Number(e.target.value) || 100)) })} />
         </label>
       </section>
+
+      <WeekSetup weeks={weeks} sync={sync} />
 
       <section className="pcard">
         <h3>單字資料</h3>

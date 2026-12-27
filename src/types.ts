@@ -14,7 +14,7 @@ export interface Word {
 }
 
 /** Every headword in the official list; `full` is set when content exists. */
-export interface Entry { word: string; pos: string; zh: string; zhFull?: string; full?: Word }
+export interface Entry { word: string; pos: string; zh: string; zhFull?: string; full?: Word; /** from a weekly class list, not the official list */ custom?: boolean }
 
 export type Mode = 'auto' | 'listenSpell' | 'zhSpell' | 'enChoice';
 
@@ -38,12 +38,16 @@ export interface Settings {
   mode: Mode;
 }
 
+/** Progress of one word in a weekly class list. Days are YYYY-MM-DD. */
+export interface WeekMark { box: number; first: string; last: string; ok: boolean }
+
 export interface AppState {
   v: 1;
   cards: Record<string, CardRec>;
   days: Record<string, DayStat>;
   settings: Settings;
   placementDone: boolean;
+  weeks?: Record<string, Record<string, WeekMark>>;
 }
 
 export interface Answer { correct: boolean; hinted: boolean; ms: number; type: QType }

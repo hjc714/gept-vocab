@@ -27,7 +27,7 @@ export function WordHead({ entry, big }: { entry: Entry; big?: boolean }) {
       {w && (w.emoji ? <div className="pic" aria-hidden="true">{w.emoji}</div> : <div className="pic draw"><Icon name="pencil" /></div>)}
       <div className="hw">
         <h2 className="word">{entry.word}</h2>
-        {w && <div className="ph">{phonetic(w, s.settings.phonetic)}</div>}
+        {w?.ipa && <div className="ph">{phonetic(w, s.settings.phonetic)}</div>}
         {w && w.syll !== w.word && <div className="syl">{w.syll}</div>}
       </div>
       <SpeakBtn text={entry.word} />
@@ -63,7 +63,7 @@ export function WordCard({ entry, compact }: { entry: Entry; compact?: boolean }
               <div className="en"><Highlight text={s.en} entry={entry} /></div>
               <SpeakBtn text={s.en} small label="念例句" />
               <div className="sz">{s.zh}</div>
-              <span className="g">{s.g}</span>
+              {s.g && <span className="g">{s.g}</span>}
             </li>
           ))}
         </ol>

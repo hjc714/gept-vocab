@@ -30,6 +30,8 @@ export default defineConfig({
       },
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,json,woff2}'],
+        // always read from the network, so a new week shows up right away
+        globIgnores: ['**/weeks.enc.json'],
         maximumFileSizeToCacheInBytes: 8 * 1024 * 1024,
       },
     }),

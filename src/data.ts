@@ -23,6 +23,8 @@ export interface Bank {
   themes: Record<string, string>;
   demo: boolean;
   version: string;
+  /** words in a class list whose test is still to come: practised there, not on the home screen */
+  busy?: Set<string>;
 }
 
 export function isDataFile(d: unknown): d is DataFile {

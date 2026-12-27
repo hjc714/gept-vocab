@@ -294,3 +294,25 @@ mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 3
 .hits .z { color: #667; font-size: 15px; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .hits .lv { font-size: 18px; }
 .search .start { margin-top: 16px; width: 100%; }
+
+/* weekly class list */
+.weekrow { width: 100%; display: flex; align-items: center; gap: 14px; margin-top: 16px; padding: 14px 20px; min-height: 84px; border: 0; border-radius: 20px; background: #ffd34d; color: #3b2a00; text-align: left; }
+.weekrow span { flex: 1; display: flex; flex-direction: column; }
+.weekrow b { font-size: 21px; }
+.weekrow small { font-size: 15px; }
+.weekrow em { font-style: normal; font-weight: 700; font-size: 20px; }
+.wtabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+.wtabs button { min-height: 64px; padding: 6px 18px; border-radius: 16px; border: 2.5px solid var(--rule); background: var(--card); color: var(--soft); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 15px; }
+.wtabs b { font-size: 19px; color: var(--ink); }
+.wtabs .on, .wtabs .on b { border-color: var(--blue2); background: var(--chip); color: var(--blue2); }
+.wtop { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; color: var(--soft); }
+.wtop b { font: 800 26px var(--en); color: var(--ink); }
+.wcard .start { margin-top: 16px; }
+.wrows { list-style: none; width: 100%; margin: 14px 0 0; padding: 4px 16px; background: var(--card); border-radius: 18px; text-align: left; }
+.wrows li { display: flex; align-items: center; gap: 10px; min-height: 54px; border-bottom: 1px solid var(--rule); }
+.wrows li:last-child { border-bottom: 0; }
+.wrows b { font: 700 19px var(--en); flex: 1 1 50%; }
+.wrows .wz { flex: 1 1 40%; color: var(--soft); }
+.wrows .wn { width: 26px; text-align: right; color: var(--soft); font-family: var(--en); font-size: 14px; }
+.wrows .sq { flex: none; }
+.sq.good { background: var(--ok); } .sq.bad { background: var(--bad); }
