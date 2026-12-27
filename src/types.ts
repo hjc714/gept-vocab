@@ -39,7 +39,12 @@ export interface Settings {
 }
 
 /** Progress of one word in a weekly class list. Days are YYYY-MM-DD. */
-export interface WeekMark { box: number; first: string; last: string; ok: boolean }
+export interface WeekMark {
+  box: number; first: string; last: string; ok: boolean;
+  /** spelling, kept apart from the class test: 0 not yet · 1 with letter tiles · 2 typed from memory */
+  sp?: number;
+  spDay?: string;
+}
 
 export interface AppState {
   v: 1;

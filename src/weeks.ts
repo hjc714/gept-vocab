@@ -112,6 +112,20 @@ export function mark(m: WeekMark | undefined, ok: boolean, today = dayKey()): We
   return { ...m, box: ok ? Math.min(3, m.box + 1) : 1, last: today, ok };
 }
 
+/** Words to spell next: only ones already met; half-learned spellings first. */
+export function spellItems(w: Week, marks: Record<string, WeekMark>, today = dayKey(), n = 10): WeekItem[] {
+  const open = w.items.filter(it => marks[it.en] && (marks[it.en].sp ?? 0) < 2 && marks[it.en].spDay !== today);
+  return [...open.filter(it => marks[it.en].sp), ...open.filter(it => !marks[it.en].sp)].slice(0, n);
+}
+
+/** One step up a day at most, so "typed from memory" means remembered from an earlier day. */
+export function markSpell(m: WeekMark, ok: boolean, hinted: boolean, today = dayKey()): WeekMark {
+  const sp = m.sp ?? 0;
+  if (!ok) return { ...m, sp: Math.max(0, sp - 1), spDay: today };
+  if (hinted || m.spDay === today) return { ...m, spDay: today };
+  return { ...m, sp: Math.min(2, sp + 1), spDay: today };
+}
+
 export function dateLabel(key: string): string {
   const [y, m, d] = key.split('-').map(Number);
   return `${m}/${d}（${'日一二三四五六'[new Date(y, m - 1, d).getDay()]}）`;

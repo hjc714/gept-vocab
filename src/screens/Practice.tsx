@@ -29,7 +29,7 @@ export function Practice({ bank, onExit }: { bank: Bank; onExit: () => void }) {
   const [fb, setFb] = useState<null | boolean>(null);
   const [right, setRight] = useState(0);
 
-  const begin = (t: QType) => { setKind(t); setWords(sample(practicePool(bank).filter(e => t === 'choice' || !e.custom), 10)); setI(0); setRight(0); setFb(null); };
+  const begin = (t: QType) => { setKind(t); setWords(sample(practicePool(bank).filter(e => t !== 'listen' || !e.custom), 10)); setI(0); setRight(0); setFb(null); };
   const q = useMemo(() => (kind && words[i] ? makeQuestion(bank, words[i], kind) : null), [kind, words, i, bank]);
   const onAnswer = (a: Answer) => { bumpDay({ total: 1, correct: a.correct ? 1 : 0 }); if (a.correct) setRight(r => r + 1); setFb(a.correct); };
 

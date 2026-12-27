@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
+import { Speller } from '../components/Speller';
 import { SpeakBtn } from '../components/WordCard';
 import { say } from '../speech';
 import { Rating, review } from '../srs';
 import { bumpDay, getState, setState, useStore } from '../store';
 import { dayKey, daysBetween, shuffle } from '../utils';
-import { dateLabel, mark, marksOf, sayOf, sortWeeks, todayItems, type Week, type WeekItem } from '../weeks';
+import { dateLabel, mark, markSpell, marksOf, sayOf, sortWeeks, spellItems, todayItems, type Week, type WeekItem } from '../weeks';
 
 type Step = { kind: 'learn' | 'q'; it: WeekItem; retry?: boolean };
 
@@ -127,7 +128,7 @@ function Run({ week, items, learn, onMatch, onExit }: { week: Week; items: WeekI
 }
 
 /** The written part of the class test: for each Chinese meaning, find the English among all the words. */
-function Match({ week, items, onExit }: { week: Week; items: WeekItem[]; onExit: () => void }) {
+function Match({ week, items, onSpell, onExit }: { week: Week; items: WeekItem[]; onSpell?: () => void; onExit: () => void }) {
   const [pool] = useState(() => shuffle(items));
   const [asks, setAsks] = useState<{ it: WeekItem; retry?: boolean }[]>(() => shuffle(items).map(it => ({ it })));
   const [i, setI] = useState(0);
@@ -177,6 +178,73 @@ function Match({ week, items, onExit }: { week: Week; items: WeekItem[]; onExit:
         <div className="done">
           <div className="big-score">{items.length - missed.length}<small>/{items.length}</small></div>
           {missed.length > 0 && <WordRows items={missed} />}
+          <div className="row2">
+            <button className={onSpell ? 'secondary' : 'primary'} onClick={onExit}>完成</button>
+            {onSpell && <button className="primary" onClick={onSpell}><Icon name="pencil" /> 接著拼字</button>}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+/** Spelling: letter tiles the first time, the full keyboard once that has worked on an earlier day. */
+function Spell({ week, items, onExit }: { week: Week; items: WeekItem[]; onExit: () => void }) {
+  const [asks, setAsks] = useState<{ it: WeekItem; retry?: boolean }[]>(() => items.map(it => ({ it })));
+  const [level] = useState(() => { const m = marksOf(getState(), week.id); return new Map(items.map(it => [it.en, m[it.en]?.sp ?? 0])); });
+  const [i, setI] = useState(0);
+  const [wrong, setWrong] = useState(false);
+  const [missed, setMissed] = useState<WeekItem[]>([]);
+  const started = useRef(Date.now());
+  const ask = asks[i];
+  useEffect(() => () => { bumpDay({ seconds: Math.round((Date.now() - started.current) / 1000) }); }, []);
+  useEffect(() => { if (ask) say(sayOf(ask.it)); window.scrollTo(0, 0); }, [ask]);
+
+  const next = () => { setWrong(false); setI(n => n + 1); };
+  const answer = (ok: boolean, hinted: boolean) => {
+    const { it, retry } = ask;
+    if (!retry) {
+      setState(st => {
+        const w = st.weeks?.[week.id] ?? {};
+        return w[it.en] ? { ...st, weeks: { ...st.weeks, [week.id]: { ...w, [it.en]: markSpell(w[it.en], ok, hinted) } } } : st;
+      });
+      bumpDay({ total: 1, correct: ok ? 1 : 0 });
+      if (!ok) setMissed(m => [...m, it]);
+    }
+    if (ok) { next(); return; }
+    setAsks(a => [...a, { it, retry: true }]);
+    setWrong(true);
+    say(sayOf(it));
+  };
+
+  return (
+    <div className="screen session">
+      <header className="sbar">
+        <button className="iconbtn" onClick={onExit} aria-label="離開"><Icon name="x" /></button>
+        <div className="pbar"><div style={{ width: `${(Math.min(i, asks.length) / asks.length) * 100}%` }} /></div>
+        <span className="pcount">{Math.min(i + 1, asks.length)}/{asks.length}</span>
+      </header>
+      {ask && !wrong && (
+        <div className="question">
+          {ask.retry && <div><div className="badge again"><Icon name="repeat" size={18} /> 再一次</div></div>}
+          <div className="prompt">
+            <div className="pic" aria-hidden="true">{ask.it.e}</div>
+            <div className="qzh">{ask.it.zh}</div>
+            <SpeakBtn text={sayOf(ask.it)} />
+          </div>
+          <Speller key={i} target={sayOf(ask.it)} style={ask.retry || !level.get(ask.it.en) ? 'tiles' : 'keys'} onDone={answer} />
+        </div>
+      )}
+      {ask && wrong && (
+        <div className="learn">
+          <Answer it={ask.it} />
+          <div className="row2"><button className="primary" onClick={next}>知道了</button></div>
+        </div>
+      )}
+      {!ask && (
+        <div className="done">
+          <div className="big-score">{items.length - missed.length}<small>/{items.length}</small></div>
+          {missed.length > 0 && <WordRows items={missed} />}
           <button className="primary big" onClick={onExit}>完成</button>
         </div>
       )}
@@ -193,7 +261,7 @@ function WordRows({ items, week }: { items: WeekItem[]; week?: Week }) {
         <li key={it.en}>
           {week && <span className="wn">{it.n ?? i + 1}</span>}
           {week && <i className={'sq' + (marks[it.en] ? (marks[it.en].ok ? ' good' : ' bad') : '')} />}
-          <b>{it.en}</b><span className="wz">{it.zh}</span>
+          <b>{it.en}{marks[it.en]?.sp === 2 && <span className="wp" role="img" aria-label="會拼"><Icon name="pencil" size={16} /></span>}</b><span className="wz">{it.zh}</span>
           <SpeakBtn text={sayOf(it)} small />
         </li>
       ))}
@@ -206,18 +274,21 @@ export function WeekScreen({ weeks, onExit }: { weeks: Week[]; onExit: () => voi
   const today = dayKey();
   const sorted = sortWeeks(weeks, today);
   const [id, setId] = useState(sorted[0]?.id ?? '');
-  const [run, setRun] = useState<null | { items: WeekItem[]; kind: 'learn' | 'say' | 'match' }>(null);
+  const [run, setRun] = useState<null | { items: WeekItem[]; kind: 'learn' | 'say' | 'match' | 'spell' }>(null);
   const week = sorted.find(w => w.id === id) ?? sorted[0];
 
   if (!week) return null;
   const leave = () => { setRun(null); window.scrollTo(0, 0); };
-  if (run?.kind === 'match') return <Match week={week} items={run.items} onExit={leave} />;
+  const toSpell = spellItems(week, marksOf(s, week.id), today);
+  if (run?.kind === 'match') return <Match week={week} items={run.items} onSpell={toSpell.length ? () => setRun({ items: toSpell, kind: 'spell' }) : undefined} onExit={leave} />;
+  if (run?.kind === 'spell') return <Spell week={week} items={run.items} onExit={leave} />;
   if (run) return <Run week={week} items={run.items} learn={run.kind === 'learn'} onMatch={() => setRun({ items: run.items, kind: 'match' })} onExit={leave} />;
 
   const marks = marksOf(s, week.id);
   const queue = todayItems(week, marks, today);
   const good = week.items.filter(it => marks[it.en]?.ok).length;
   const weak = week.items.filter(it => marks[it.en] && !marks[it.en].ok);
+  const spelled = week.items.filter(it => marks[it.en]?.sp === 2).length;
   const left = daysBetween(today, week.test);
 
   return (
@@ -241,6 +312,7 @@ export function WeekScreen({ weeks, onExit }: { weeks: Week[]; onExit: () => voi
           <span><b>{good}</b> / {week.items.length}</span>
         </div>
         <div className="pbar thick"><div style={{ width: `${(good / week.items.length) * 100}%` }} /></div>
+        <div className="wspell"><Icon name="pencil" size={16} /> 會拼 {spelled}</div>
         {queue.length > 0 && (
           <button className="primary big start" onClick={() => setRun({ items: queue, kind: 'learn' })}>
             <Icon name="play" size={28} fill /> 今天的 {queue.length} 個
@@ -251,6 +323,7 @@ export function WeekScreen({ weeks, onExit }: { weeks: Week[]; onExit: () => voi
           {weak.length > 0 && <button className="secondary" onClick={() => setRun({ items: weak, kind: 'say' })}><Icon name="repeat" /> 不會的 {weak.length} 個</button>}
           <button className="secondary" onClick={() => setRun({ items: shuffle(week.items), kind: 'say' })}><Icon name="speaker" /> 唸 {week.items.length} 個</button>
           <button className="secondary" onClick={() => setRun({ items: week.items, kind: 'match' })}><Icon name="target" /> 配中文 {week.items.length} 個</button>
+          {toSpell.length > 0 && <button className="secondary" onClick={() => setRun({ items: toSpell, kind: 'spell' })}><Icon name="pencil" /> 拼字 {toSpell.length} 個</button>}
         </div>
       </section>
 

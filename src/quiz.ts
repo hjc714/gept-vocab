@@ -18,7 +18,6 @@ export interface Question {
 
 /** Which question type to ask, by mode and how well the word is known. */
 export function pickType(mode: Mode, rec: CardRec | undefined, entry: Entry, isNew: boolean): QType {
-  if (entry.custom) return 'choice'; // class phrases are tested on meaning only
   if (mode === 'listenSpell') return 'spellAudio';
   if (mode === 'zhSpell') return 'spellZh';
   if (mode === 'enChoice') return 'choice';
@@ -41,6 +40,8 @@ function distractors(bank: Bank, e: Entry, n: number, field: 'zh' | 'word'): str
 }
 
 export function makeQuestion(bank: Bank, entry: Entry, type: QType, rec?: CardRec): Question {
+  // a phrase among single words would give itself away by its length
+  if (type === 'listen' && entry.custom) type = 'choice';
   if (type === 'choice' || type === 'listen') {
     const field = type === 'choice' ? 'zh' : 'word';
     const right = field === 'zh' ? entry.zh : entry.word;
