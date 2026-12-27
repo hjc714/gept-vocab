@@ -10,6 +10,8 @@ import { dayKey, daysBetween } from './utils';
 export interface WeekItem {
   /** number on the paper sheet, when it differs from the position */
   n?: number;
+  /** already right on an earlier class test: introduced last */
+  k?: 1;
   en: string; zh: string; say?: string; ipa?: string; kk?: string;
   e: string; s: [string, string]; note?: string;
 }
@@ -93,7 +95,8 @@ export function todayItems(w: Week, marks: Record<string, WeekMark>, today = day
   const left = daysBetween(today, w.test);
   if (left < 0) return [];
   if (left <= 1) return w.items.filter(it => marks[it.en]?.last !== today);
-  const unseen = w.items.filter(it => !marks[it.en]);
+  const fresh = w.items.filter(it => !marks[it.en]);
+  const unseen = [...fresh.filter(it => !it.k), ...fresh.filter(it => it.k)];
   const startedToday = w.items.filter(it => marks[it.en]?.first === today).length;
   const quota = Math.ceil((unseen.length + startedToday) / Math.max(1, left - 2)) - startedToday;
   const back = w.items.filter(it => {

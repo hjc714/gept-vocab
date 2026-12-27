@@ -316,3 +316,14 @@ mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 3
 .wrows .wn { width: 26px; text-align: right; color: var(--soft); font-family: var(--en); font-size: 14px; }
 .wrows .sq { flex: none; }
 .sq.good { background: var(--ok); } .sq.bad { background: var(--bad); }
+
+/* Chinese → English matching, like the class test paper */
+.mask { position: sticky; top: 0; z-index: 2; display: flex; align-items: center; gap: 12px; min-height: 84px; padding: 12px 18px; margin-bottom: 14px; background: var(--card); border: 2.5px solid var(--blue2); border-radius: 18px; }
+.mask .qzh { flex: 1; }
+.mask .qzh b { display: block; font: 800 24px var(--en); color: var(--ok); }
+.mpool { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.mopt { min-height: 52px; padding: 4px 6px; border-radius: 12px; border: 2px solid var(--rule); background: var(--card); font: 700 17px/1.2 var(--en); overflow-wrap: anywhere; }
+.mopt.used { opacity: .25; }
+.mopt.right { background: var(--okbg); border-color: var(--ok); color: var(--ok); opacity: 1; }
+.mopt.wrong { background: var(--badbg); border-color: var(--bad); color: var(--bad); }
+@media (max-width: 520px) { .mpool { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
