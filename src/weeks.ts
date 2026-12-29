@@ -12,7 +12,7 @@ export interface WeekItem {
   n?: number;
   /** already right on an earlier class test: introduced last */
   k?: 1;
-  en: string; zh: string; say?: string; ipa?: string; kk?: string;
+  en: string; zh: string; say?: string; ipa?: string; kk?: string; /** spelling split into syllables */ sy?: string;
   e: string; s: [string, string]; note?: string;
 }
 export interface Week { id: string; title: string; note?: string; test: string; items: WeekItem[] }
@@ -69,7 +69,7 @@ export function withWeeks(bank: Bank, weeks: Week[], today = dayKey()): Bank {
     const e: Entry = {
       word, pos: '', zh: it.zh, zhFull: it.zh, custom: true,
       full: {
-        word, pos: '', zh: it.zh, ipa: it.ipa ?? '', kk: it.kk ?? '', syll: word, emoji: it.e, theme: '', tier: 2,
+        word, pos: '', zh: it.zh, ipa: it.ipa ?? '', kk: it.kk ?? '', syll: it.sy ?? word, emoji: it.e, theme: '', tier: 2,
         tip: it.note, sentences: [{ en: it.s[0], zh: it.s[1], g: '', pic: it.e }],
       },
     };

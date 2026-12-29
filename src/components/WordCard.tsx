@@ -27,7 +27,7 @@ export function WordHead({ entry, big }: { entry: Entry; big?: boolean }) {
       {w && (w.emoji ? <div className="pic" aria-hidden="true">{w.emoji}</div> : <div className="pic draw"><Icon name="pencil" /></div>)}
       <div className="hw">
         <h2 className="word">{entry.word}</h2>
-        {w?.ipa && <div className="ph">{phonetic(w, s.settings.phonetic)}</div>}
+        {w?.ipa && <div className="ph">{phonetic(w.ipa, s.settings.phonetic)}</div>}
         {w && w.syll !== w.word && <div className="syl">{w.syll}</div>}
       </div>
       <SpeakBtn text={entry.word} />

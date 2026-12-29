@@ -6,7 +6,7 @@ import { say } from '../speech';
 import { clearResume, getResume, pausedWeek, saveResume } from '../resume';
 import { Rating, review } from '../srs';
 import { bumpDay, getState, setState, useStore } from '../store';
-import { dayKey, daysBetween, shuffle } from '../utils';
+import { dayKey, daysBetween, phonetic, shuffle } from '../utils';
 import { dateLabel, mark, markSpell, marksOf, sayOf, sortWeeks, spellItems, todayItems, type Week, type WeekItem } from '../weeks';
 
 type Step = { kind: 'learn' | 'q'; it: WeekItem; retry?: boolean };
@@ -38,12 +38,12 @@ function useKeep(key: string | undefined, at: number, steps: Step[], missed: Wee
 
 function Answer({ it }: { it: WeekItem }) {
   const s = useStore();
-  const ph = s.settings.phonetic === 'kk' ? it.kk && `[${it.kk}]` : it.ipa && `/${it.ipa.replace(/\./g, '')}/`;
+  const ph = it.ipa && phonetic(it.ipa, s.settings.phonetic);
   return (
     <article className="card">
       <div className="head big">
         <div className="pic" aria-hidden="true">{it.e}</div>
-        <div className="hw"><h2 className="word">{it.en}</h2>{ph && <div className="ph">{ph}</div>}</div>
+        <div className="hw"><h2 className="word">{it.en}</h2>{ph && <div className="ph">{ph}</div>}{it.sy && <div className="syl">{it.sy}</div>}</div>
         <SpeakBtn text={sayOf(it)} />
       </div>
       <p className="zh">{it.zh}</p>

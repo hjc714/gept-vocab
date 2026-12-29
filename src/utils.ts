@@ -59,8 +59,21 @@ export function findTarget(sentence: string, w: Pick<Word, 'word' | 'forms'>): [
   return [sentence.slice(0, m.index), m[0], sentence.slice(m.index + m[0].length)];
 }
 
-export function phonetic(w: Word, kind: 'kk' | 'ipa'): string {
-  return kind === 'kk' ? `[${w.kk}]` : `/${w.ipa.replace(/\./g, '')}/`;
+/** IPA to KK symbols; same rules as ipa_to_kk in tools/check_words.py. */
+function toKK(ipa: string): string {
+  return ipa
+    .replace(/i(?![ːə])(?=$|\s)/g, 'ɪ').replaceAll('eɪ', 'Ⓔ').replaceAll('oʊ', 'Ⓞ')
+    .replaceAll('e', 'ɛ').replaceAll('Ⓔ', 'e').replaceAll('Ⓞ', 'o')
+    .replaceAll('ː', '').replaceAll('ɡ', 'g').replaceAll('ˈ', 'ˋ').replaceAll('ˌ', 'ˏ');
+}
+
+/** Phonetic spelling with a dot between syllables: [əd·ˋvɛn·tʃɚ]. */
+export function phonetic(ipa: string, kind: 'kk' | 'ipa'): string {
+  const split = ipa
+    .replace(/([^\s.])(?=[ˈˌ])/g, '$1.')            // a stress mark starts a syllable
+    .replace(/(aɪ|aʊ|ɔɪ)(?=[əɚ])/g, '$1.');         // lion, tower
+  const t = (kind === 'kk' ? toKK(split) : split).replaceAll('.', '·');
+  return kind === 'kk' ? `[${t}]` : `/${t}/`;
 }
 
 export const letters = (s: string) => s.replace(/[^A-Za-z]/g, '').toLowerCase();

@@ -47,6 +47,10 @@ const weeks = files.map(f => {
     if (!it.zh || !it.e || it.s?.length !== 2) problems.push(`${f}: 缺內容 ${it.en}`);
     if (!it.say && /[^A-Za-z' -]/.test(it.en)) problems.push(`${f}: 需要 say ${it.en}`);
     if (!it.ipa && !it.en.includes(' ')) problems.push(`${f}: 缺音標 ${it.en}`);
+    const parts = it.ipa ? it.ipa.replace(/([^\s.])(?=[ˈˌ])/g, '$1.').split('.').length : 1;
+    if (parts > 1 && !it.sy) problems.push(`${f}: 缺音節 ${it.en}`);
+    if (it.sy && it.sy.replaceAll('·', '') !== it.en) problems.push(`${f}: 音節拼字不符 ${it.en} ${it.sy}`);
+    if (it.sy && it.sy.split('·').length !== parts) console.log(`  註：${it.en} 拼字 ${it.sy}，音標 ${it.ipa}`);
     if (it.ipa) it.kk = kk(it.ipa);
   }
   console.log(`${f}  ${w.title}${w.note ? '・' + w.note : ''}  ${w.test}  ${w.items.length} 個`);
