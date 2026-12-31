@@ -15,6 +15,7 @@ export interface WeekItem {
   en: string; zh: string; say?: string; ipa?: string; kk?: string; /** spelling split into syllables */ sy?: string;
   e: string; s: [string, string]; note?: string;
 }
+/** `test` is empty when it is not known yet whether or when the list is tested. */
 export interface Week { id: string; title: string; note?: string; test: string; items: WeekItem[] }
 export type WeekStatus = 'ok' | 'locked' | 'badpass' | 'offline';
 
@@ -78,30 +79,37 @@ export function withWeeks(bank: Bank, weeks: Week[], today = dayKey()): Bank {
   return { ...bank, entries, busy };
 }
 
-/** Upcoming tests first (nearest first), then past ones (newest first). */
+/** Still to be tested, dated or not. */
+export const isOpen = (w: Week, today = dayKey()) => !w.test || w.test >= today;
+
+/** Upcoming tests first (nearest first), then undated lists, then past ones (newest first). */
 export function sortWeeks(weeks: Week[], today = dayKey()): Week[] {
   const up = weeks.filter(w => w.test >= today).sort((a, b) => a.test.localeCompare(b.test) || a.id.localeCompare(b.id));
-  const past = weeks.filter(w => w.test < today).sort((a, b) => b.test.localeCompare(a.test) || b.id.localeCompare(a.id));
-  return [...up, ...past];
+  const undated = weeks.filter(w => !w.test);
+  const past = weeks.filter(w => w.test && w.test < today).sort((a, b) => b.test.localeCompare(a.test) || b.id.localeCompare(a.id));
+  return [...up, ...undated, ...past];
 }
+
+const UNDATED_NEW = 5;
 
 export const marksOf = (s: AppState, id: string): Record<string, WeekMark> => s.weeks?.[id] ?? {};
 
 /**
  * What to do today: new words spread so that two days before the test are left
  * for review, plus earlier words that are due. On the last two days, everything.
+ * Without a date: a few new words a day, and words drop out once well known.
  */
 export function todayItems(w: Week, marks: Record<string, WeekMark>, today = dayKey()): WeekItem[] {
-  const left = daysBetween(today, w.test);
+  const left = w.test ? daysBetween(today, w.test) : Infinity;
   if (left < 0) return [];
   if (left <= 1) return w.items.filter(it => marks[it.en]?.last !== today);
   const fresh = w.items.filter(it => !marks[it.en]);
   const unseen = [...fresh.filter(it => !it.k), ...fresh.filter(it => it.k)];
   const startedToday = w.items.filter(it => marks[it.en]?.first === today).length;
-  const quota = Math.ceil((unseen.length + startedToday) / Math.max(1, left - 2)) - startedToday;
+  const quota = (w.test ? Math.ceil((unseen.length + startedToday) / Math.max(1, left - 2)) : UNDATED_NEW) - startedToday;
   const back = w.items.filter(it => {
     const m = marks[it.en];
-    return m && m.last < today && (!m.ok || daysBetween(m.last, today) >= m.box);
+    return m && m.last < today && (w.test || !m.ok || m.box < 3) && (!m.ok || daysBetween(m.last, today) >= m.box);
   });
   return [...back, ...unseen.slice(0, Math.max(0, quota))];
 }
@@ -127,6 +135,7 @@ export function markSpell(m: WeekMark, ok: boolean, hinted: boolean, today = day
 }
 
 export function dateLabel(key: string): string {
+  if (!key) return '日期未定';
   const [y, m, d] = key.split('-').map(Number);
   return `${m}/${d}（${'日一二三四五六'[new Date(y, m - 1, d).getDay()]}）`;
 }

@@ -39,7 +39,7 @@ const weeks = files.map(f => {
   if (ids.has(w.id)) problems.push(`${f}: 重複 id ${w.id}`);
   ids.add(w.id);
   const d = new Date(w.test + 'T00:00:00Z');
-  if (Number.isNaN(+d) || d.toISOString().slice(0, 10) !== w.test) problems.push(`${f}: 日期 ${w.test}`);
+  if (w.test !== '' && (Number.isNaN(+d) || d.toISOString().slice(0, 10) !== w.test)) problems.push(`${f}: 日期 ${w.test}`);
   const seen = new Set();
   for (const it of w.items) {
     if (seen.has(it.en)) problems.push(`${f}: 重複 ${it.en}`);
@@ -53,7 +53,7 @@ const weeks = files.map(f => {
     if (it.sy && it.sy.split('·').length !== parts) console.log(`  註：${it.en} 拼字 ${it.sy}，音標 ${it.ipa}`);
     if (it.ipa) it.kk = kk(it.ipa);
   }
-  console.log(`${f}  ${w.title}${w.note ? '・' + w.note : ''}  ${w.test}  ${w.items.length} 個`);
+  console.log(`${f}  ${w.title}${w.note ? '・' + w.note : ''}  ${w.test || '日期未定'}  ${w.items.length} 個`);
   return w;
 });
 if (problems.length) { console.error(problems.join('\n')); process.exit(1); }

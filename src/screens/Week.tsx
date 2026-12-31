@@ -339,7 +339,7 @@ export function WeekScreen({ weeks, onExit }: { weeks: Week[]; onExit: () => voi
   const good = week.items.filter(it => marks[it.en]?.ok).length;
   const weak = week.items.filter(it => marks[it.en] && !marks[it.en].ok);
   const spelled = week.items.filter(it => marks[it.en]?.sp === 2).length;
-  const left = daysBetween(today, week.test);
+  const left = week.test ? daysBetween(today, week.test) : undefined;
   const at = (slot: Slot) => { const r = paused(slot); return r && `${r.i + 1}/${r.n}`; };
   const main: Slot = !paused('learn') && paused('today') ? 'today' : 'learn';
   const spellNote = week.items.some(it => (marks[it.en]?.sp ?? 0) < 2 && marks[it.en]?.spDay === today) ? '明天再拼' : spelled === week.items.length ? '都會拼了' : '先練今天的';
@@ -361,7 +361,7 @@ export function WeekScreen({ weeks, onExit }: { weeks: Week[]; onExit: () => voi
 
       <section className="pcard wcard">
         <div className="wtop">
-          <span>{left > 0 ? <>還有 <b>{left}</b> 天</> : left === 0 ? <b>今天考試</b> : '已考完'}</span>
+          <span>{left === undefined ? '還沒考' : left > 0 ? <>還有 <b>{left}</b> 天</> : left === 0 ? <b>今天考試</b> : '已考完'}</span>
           <span><b>{good}</b> / {week.items.length}</span>
         </div>
         <div className="pbar thick"><div style={{ width: `${(good / week.items.length) * 100}%` }} /></div>
@@ -371,7 +371,7 @@ export function WeekScreen({ weeks, onExit }: { weeks: Week[]; onExit: () => voi
             <Icon name="play" size={28} fill /> {at(main) ? <>{main === 'today' ? '繼續配中文' : '繼續'} <small>{at(main)}</small></> : `今天的 ${queue.length} 個`}
           </button>
         )}
-        {!at(main) && queue.length === 0 && left >= 0 && <div className="alldone"><Icon name="check" size={32} /> 今天的完成了！</div>}
+        {!at(main) && queue.length === 0 && (left === undefined || left >= 0) && <div className="alldone"><Icon name="check" size={32} /> 今天的完成了！</div>}
         <div className="row2">
           {weak.length > 0 && <button className="secondary" onClick={() => setRun({ items: weak, kind: 'say' })}><Icon name="repeat" /> 不會的 {weak.length} 個</button>}
           <button className="secondary" onClick={() => (at('say') ? setAsk('say') : fresh('say', shuffle(week.items)))}><Icon name="speaker" /> 唸 {at('say') ?? `${week.items.length} 個`}</button>

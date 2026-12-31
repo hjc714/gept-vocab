@@ -8,7 +8,7 @@ import type { Entry, Mode, Resume } from '../types';
 import { clearResume, getResume, pausedWeek } from '../resume';
 import { SESSION_KEY } from './Session';
 import { dayKey } from '../utils';
-import { dateLabel, marksOf, sortWeeks, todayItems, type Week } from '../weeks';
+import { dateLabel, isOpen, marksOf, sortWeeks, todayItems, type Week } from '../weeks';
 
 const MODES: { id: Mode; icon: string; label: string }[] = [
   { id: 'auto', icon: 'sparkle', label: '自動' },
@@ -31,7 +31,7 @@ export function Home({ bank, weeks, go, start }: { bank: Bank; weeks: Week[]; go
   const total = bank.all.length;
   const days = streak(s);
   const today = s.days[dayKey()];
-  const coming = sortWeeks(weeks).filter(w => w.test >= dayKey());
+  const coming = sortWeeks(weeks).filter(w => isOpen(w));
   const weekToday = coming.reduce((n, w) => n + todayItems(w, marksOf(s, w.id)).length, 0);
   const paused = getResume(s, SESSION_KEY, true);
   const nothing = plan.reviews.length === 0 && plan.news.length === 0;
@@ -100,7 +100,7 @@ export function Home({ bank, weeks, go, start }: { bank: Bank; weeks: Week[]; go
       {weeks.length > 0 && (
         <button className="weekrow" onClick={() => go('week')}>
           <Icon name="book" size={34} />
-          <span><b>本週單字</b>{coming[0] && <small>{dateLabel(coming[0].test)}考試</small>}</span>
+          <span><b>本週單字</b>{coming[0] && <small>{coming[0].test ? `${dateLabel(coming[0].test)}考試` : '考試日期未定'}</small>}</span>
           {coming.length > 0 && <em>{pausedWeek(s) ? '繼續' : weekToday > 0 ? `今天 ${weekToday} 個` : <Icon name="check" size={28} />}</em>}
         </button>
       )}
