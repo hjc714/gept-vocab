@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
+import { Senses } from '../components/Senses';
 import type { Bank } from '../data';
 import { say } from '../speech';
 import { bumpDay } from '../store';
@@ -63,7 +64,7 @@ export function Handwrite({ bank, onExit }: { bank: Bank; onExit: () => void }) 
           <div className="prompt">
             <button className="bigsay" onClick={() => say(e.word)} aria-label="再聽一次"><Icon name="speaker" size={40} /></button>
             {e.full?.emoji && <div className="pic big" aria-hidden="true">{e.full.emoji}</div>}
-            <div className="qzh">{e.zh}</div>
+            <div className="qzh"><Senses entry={e} /></div>
           </div>
           <div className={'answer' + (shown ? ' on' : '')}>{shown ? e.word : '　'}</div>
           <div className="paper">

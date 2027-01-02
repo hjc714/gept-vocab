@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Feedback } from '../components/Feedback';
 import { Icon } from '../components/Icon';
 import { QuestionView } from '../components/QuestionView';
+import { Senses } from '../components/Senses';
 import { Speller } from '../components/Speller';
 import { WordCard } from '../components/WordCard';
 import type { Bank } from '../data';
@@ -160,7 +161,7 @@ export function Session({ bank, reviews, news, mode, resume, keep, onExit }: {
           <div className="qlabel"><Icon name="headphones" size={20} /> 會的話，拼拼看</div>
           <div className="prompt">
             <button className="bigsay" onClick={() => say(step.entry.word)} aria-label="再聽一次"><Icon name="speaker" size={44} /></button>
-            <div className="qzh">{step.entry.zh}</div>
+            <div className="qzh"><Senses entry={step.entry} /></div>
           </div>
           <Speller key={'chk' + step.entry.word} target={step.entry.word} style="keys" onDone={ok => knewIt(ok)} />
         </div>

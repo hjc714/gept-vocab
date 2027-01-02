@@ -4,6 +4,7 @@ import { useStore } from '../store';
 import type { Entry } from '../types';
 import { phonetic } from '../utils';
 import { Icon } from './Icon';
+import { Senses } from './Senses';
 import { WordCard } from './WordCard';
 
 /** Shown after each answer. Right → short and quick. Wrong → the word card. */
@@ -27,7 +28,7 @@ export function Feedback({ entry, correct, shownAnswer, onNext }: {
         <span className="mark"><Icon name="check" size={40} /></span>
         <span className="fbw">{shownAnswer ?? entry.word}</span>
         {entry.full?.ipa && <span className="fbp">{phonetic(entry.full.ipa, s.settings.phonetic)}</span>}
-        <span className="fbz">{entry.zh}</span>
+        <span className="fbz"><Senses entry={entry} /></span>
       </button>
     );
   }

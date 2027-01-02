@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { SpeakBtn, WordCard } from '../components/WordCard';
+import { briefText } from '../senses';
 import type { Bank } from '../data';
 import { level } from '../srs';
 import { useStore } from '../store';
@@ -67,7 +68,7 @@ export function Search({ bank, onExit, learn }: {
             <button onClick={() => setPick(e)}>
               <span className="em">{e.full?.emoji ?? '🔤'}</span>
               <b>{e.word}</b>
-              <span className="z">{e.zh}</span>
+              <span className="z">{briefText(e, '　')}</span>
               <span className="lv">{DOTS[s.cards[e.word] ? Math.max(1, level(s.cards[e.word])) : 0]}</span>
             </button>
             <SpeakBtn text={e.word} small />

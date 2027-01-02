@@ -333,3 +333,8 @@ mark { background: var(--mark); color: inherit; border-radius: 4px; padding: 0 3
 .spellbtn small { display: block; font-size: 14px; font-weight: 600; }
 .link.again { display: block; margin: 8px auto 0; }
 .wcard .row2 > * { flex-basis: 150px; padding: 0 8px; white-space: nowrap; }
+.senses { display: inline-flex; flex-direction: column; gap: 4px; text-align: left; }
+.senses i { font-style: normal; font-family: var(--en); font-weight: 800; color: var(--soft); margin-right: 8px; font-size: .8em; }
+.prompt .senses > span:nth-child(n+2) { font-size: .8em; }
+.opt { white-space: pre-line; }
+.slot.given { color: var(--soft); border-color: transparent; }

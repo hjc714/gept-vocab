@@ -3,6 +3,7 @@ import type { Question } from '../quiz';
 import { say } from '../speech';
 import type { Answer } from '../types';
 import { Icon } from './Icon';
+import { Senses } from './Senses';
 import { Speller } from './Speller';
 import { SpeakBtn } from './WordCard';
 
@@ -56,13 +57,14 @@ export function QuestionView({ q, onAnswer }: { q: Question; onAnswer: (a: Answe
         <div className="prompt">
           <button className="bigsay" onClick={() => say(e.word)} aria-label="再聽一次"><Icon name="speaker" size={44} /></button>
           <button className="slowsay" onClick={() => say(e.word, { slow: true })} aria-label="慢速再聽"><Icon name="turtle" size={26} /></button>
+          {q.sameSound && <div className="qzh"><Senses entry={e} /></div>}
         </div>
       )}
 
       {q.type === 'spellZh' && (
         <div className="prompt">
           {w?.emoji && <div className="pic big" aria-hidden="true">{w.emoji}</div>}
-          <div className="qzh"><i>{w?.pos ?? e.pos}</i>{e.zh}</div>
+          <div className="qzh"><Senses entry={e} /></div>
         </div>
       )}
 
@@ -70,7 +72,7 @@ export function QuestionView({ q, onAnswer }: { q: Question; onAnswer: (a: Answe
         <div className="prompt col">
           <div className="qsent">{q.cloze.before}<span className="blank">{'＿'.repeat(Math.max(3, Math.min(8, (q.target ?? '').length)))}</span>{q.cloze.after}</div>
           <div className="qsz">{q.cloze.zh}</div>
-          <div className="qhint"><i>{w?.pos}</i>{e.zh}</div>
+          <div className="qhint"><Senses entry={e} /></div>
         </div>
       )}
 
@@ -86,7 +88,7 @@ export function QuestionView({ q, onAnswer }: { q: Question; onAnswer: (a: Answe
       )}
 
       {q.target && (q.type === 'spellZh' || q.type === 'spellAudio' || q.type === 'cloze') && (
-        <Speller key={e.word + q.type} target={q.target} style={q.input ?? 'keys'} onDone={(ok, h) => answer(ok, h)} />
+        <Speller key={e.word + q.type} target={q.target} style={q.input ?? 'keys'} lead={q.lead} onDone={(ok, h) => answer(ok, h)} />
       )}
     </div>
   );

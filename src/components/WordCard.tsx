@@ -2,7 +2,9 @@ import { say } from '../speech';
 import { useStore } from '../store';
 import type { Entry } from '../types';
 import { findTarget, phonetic } from '../utils';
+import { USAGE } from '../senses';
 import { Icon } from './Icon';
+import { Senses } from './Senses';
 
 export function SpeakBtn({ text, small, label }: { text: string; small?: boolean; label?: string }) {
   return (
@@ -42,7 +44,8 @@ export function WordCard({ entry, compact }: { entry: Entry; compact?: boolean }
   return (
     <article className="card">
       <WordHead entry={entry} big={!compact} />
-      <p className="zh"><i>{w?.pos ?? entry.pos}</i>{w?.zh ?? entry.zhFull ?? entry.zh}</p>
+      <p className="zh"><Senses entry={entry} all /></p>
+      {USAGE[entry.word] && <div className="warn">{USAGE[entry.word]}</div>}
       {w && !compact && (
         <>
           <div className="chips">

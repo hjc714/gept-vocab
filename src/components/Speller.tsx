@@ -9,8 +9,8 @@ const ROWS = ['qwertyuiop', 'asdfghjkl', 'zxcvbnm'];
  * autocorrect and word suggestions can never give the answer away.
  * 'tiles' = only the word's letters (+2 extras) to choose from; 'keys' = full keyboard.
  */
-export function Speller({ target, style, onDone }: {
-  target: string; style: 'tiles' | 'keys';
+export function Speller({ target, style, lead = 0, onDone }: {
+  target: string; style: 'tiles' | 'keys'; /** first letters already given, as on school tests */ lead?: number;
   onDone: (correct: boolean, hinted: boolean) => void;
 }) {
   const answer = letters(target);
@@ -19,8 +19,13 @@ export function Speller({ target, style, onDone }: {
     const pool = answer.split('').concat(answer.length < 10 ? shuffle(extra).slice(0, 2) : []);
     return shuffle(pool);
   }, [answer]);
-  const [typed, setTyped] = useState<string[]>([]);
-  const [used, setUsed] = useState<number[]>([]); // tile indexes, parallel to typed (tiles mode)
+  const given = Math.min(lead, answer.length - 1);
+  const [typed, setTyped] = useState<string[]>(() => answer.slice(0, given).split(''));
+  const [used, setUsed] = useState<number[]>(() => {
+    const u: number[] = [];
+    if (style === 'tiles') for (const ch of answer.slice(0, given)) u.push(tiles.findIndex((c, i) => c === ch && !u.includes(i)));
+    return u;
+  }); // tile indexes, parallel to typed (tiles mode)
   const [hinted, setHinted] = useState(false);
   const [done, setDone] = useState<null | boolean>(null);
 
@@ -40,7 +45,7 @@ export function Speller({ target, style, onDone }: {
     finish(t, hinted);
   };
   const back = () => {
-    if (done !== null) return;
+    if (done !== null || typed.length <= given) return;
     setTyped(typed.slice(0, -1));
     setUsed(used.slice(0, -1));
   };
@@ -86,7 +91,7 @@ export function Speller({ target, style, onDone }: {
     const k = li++;
     const v = typed[k];
     const shown = v ? (c === c.toUpperCase() ? v.toUpperCase() : v) : '';
-    return <span key={i} className={'slot' + (k === typed.length && done === null ? ' cur' : '')}>{shown}</span>;
+    return <span key={i} className={'slot' + (k < given ? ' given' : '') + (k === typed.length && done === null ? ' cur' : '')}>{shown}</span>;
   });
 
   return (
